@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import styles from "../styles/InvestmentApproach.module.css";
 import { ScrollReveal } from "../../components/ScrollReveal";
@@ -43,9 +44,9 @@ export function InvestmentApproach() {
                         variant="center"
                         className={styles.detailsReveal}
                     >
-                        <a
+                        <Link
                             className={styles.detailsLink}
-                            href="#investment-approach"
+                            href="/about-us"
                         >
                             <span>Mais Detalhes</span>
 
@@ -67,7 +68,7 @@ export function InvestmentApproach() {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                        </a>
+                        </Link>
                     </ScrollReveal>
                 </div>
 

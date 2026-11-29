@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import styles from "../styles/Culture.module.css";
 import { ScrollReveal } from "../../components/ScrollReveal";
@@ -120,9 +121,9 @@ export function Culture() {
                             variant="center"
                             className={styles.detailsReveal}
                         >
-                            <a
+                            <Link
                                 className={styles.detailsLink}
-                                href="#carreira"
+                                href="/careers"
                             >
                                 <span>Mais Detalhes</span>
 
@@ -144,7 +145,7 @@ export function Culture() {
                                         strokeLinejoin="round"
                                     />
                                 </svg>
-                            </a>
+                            </Link>
                         </ScrollReveal>
                     </div>
                 </div>

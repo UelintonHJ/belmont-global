@@ -16,7 +16,7 @@ export default function Home() {
         <Culture />
         <Careers />
         <ContactAndLocations 
-          contactHref=""
+          contactHref="/contact"
         />
       </main>
   );

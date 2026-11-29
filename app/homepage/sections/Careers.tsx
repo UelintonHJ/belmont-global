@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import styles from "../styles/Careers.module.css";
 import { ScrollReveal } from "../../components/ScrollReveal";
@@ -71,9 +72,9 @@ export function Careers() {
                             variant="center"
                             className={styles.details}
                         >
-                            <a
+                            <Link
                                 className={styles.detailsLink}
-                                href="#carreira"
+                                href="/careers"
                             >
                                 <span>Mais Detalhes</span>
 
@@ -95,7 +96,7 @@ export function Careers() {
                                         strokeLinejoin="round"
                                     />
                                 </svg>
-                            </a>
+                            </Link>
                         </ScrollReveal>
                     </div>
 

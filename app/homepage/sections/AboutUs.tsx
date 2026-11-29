@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "../styles/AboutUs.module.css"
 import { CountUp } from "../../components/CountUp";
 import { ScrollReveal } from "../../components/ScrollReveal";
@@ -61,9 +62,9 @@ export function AboutUs() {
                         variant="center"
                         className={styles.detailsReveal}
                     >
-                        <a
+                        <Link
                             className={styles.detailsLink}
-                            href="#sobre-nos"
+                            href="/about-us"
                         >
                             <span>Mais Detalhes</span>
 
@@ -85,7 +86,7 @@ export function AboutUs() {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                        </a>
+                        </Link>
                     </ScrollReveal>
 
                 </div>
