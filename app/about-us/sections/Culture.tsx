@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { ScrollReveal } from "@/app/components/ScrollReveal";
 
@@ -35,8 +36,11 @@ export default function Culture() {
                 </ScrollReveal>
 
                 <ScrollReveal as="div" variant="center">
-                    <details className={styles.cultureDetails}>
-                        <summary className={styles.cultureDetailsSummary}>
+                    <div className={styles.cultureDetails}>
+                        <Link 
+                            href="/careers"
+                            className={styles.cultureDetailsSummary}
+                        >
                             <span>Mais Detalhes</span>
 
                             <svg
@@ -57,8 +61,8 @@ export default function Culture() {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                        </summary>
-                    </details>
+                        </Link>
+                    </div>
                 </ScrollReveal>
             </div>
         </section>

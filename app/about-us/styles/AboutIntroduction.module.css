@@ -7,7 +7,9 @@
     box-sizing: border-box;
     width: 100%;
     padding:
-        calc(136px + clamp(3rem, 6vw, 5rem)) clamp(1.25rem, 4vw, 3rem) clamp(4rem, 7vw, 7rem);
+        136px 
+        clamp(1.25rem, 4vw, 3rem) 
+        clamp(4rem, 7vw, 7rem);
 
     background-color: #fff;
     color: #21293e;
@@ -16,7 +18,7 @@
 .content {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    align-items: center;
+    align-items: start;
     gap: clamp(2.5rem, 5vw, 5rem);
 
     width: 100%;
@@ -26,6 +28,7 @@
 
 .introduction {
     min-width: 0;
+    padding-top: clamp(2rem, 4vw, 4rem);
 }
 
 .eyebrow {
@@ -171,6 +174,10 @@
     .content {
         grid-template-columns: minmax(0, 1fr);
         gap: 2.5rem;
+    }
+
+    .introduction {
+        padding-top: 0;
     }
 
     .title {

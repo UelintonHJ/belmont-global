@@ -93,12 +93,14 @@ export default function InvestmentOpportunities() {
                         <ScrollReveal as="p" variant="up">
                             Para obter mais informações sobre nossa família
                             de fundos e estratégias, faça o login ou entre
-                            em <a href="#">contato conosco</a>.
+                            em <a href="mailto:ri@belmontglobal.com.br">
+                                contato conosco
+                            </a>.
                         </ScrollReveal>
 
 
                         <Link
-                            href="/"
+                            href="/login"
                             className={styles.investmentOpportunitiesLink}
                         >
                             <ScrollReveal as="div" variant="center" className={styles.investmentOpportunitiesLinkReveal}>
