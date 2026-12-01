@@ -8,7 +8,7 @@ import {
     FiPlay,
     FiSearch,
     FiX,
-} from "react-icons/fi"
+} from "react-icons/fi";
 
 import { ScrollReveal } from "@/app/components/ScrollReveal";
 
@@ -18,7 +18,7 @@ import styles from "../styles/CareersHero.module.css";
 type JobOption = {
     label: string;
     count: number;
-}
+};
 
 function getAreaOptions(): JobOption[] {
     const areaCounts = new Map<string, number>();
@@ -44,15 +44,52 @@ function getAreaOptions(): JobOption[] {
         });
 }
 
+function normalizeText(value: string): string {
+    return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("pt-BR")
+        .trim();
+}
+
 function normalizeLocation(location: string): string {
-    return location;
+    return normalizeText(location);
+}
+
+function matchesJobTitle(
+    title: string,
+    query: string
+): boolean {
+    const titleWords = normalizeText(title)
+        .match(/[\p{L}\p{N}]+/gu) ?? [];
+
+    const queryWords = normalizeText(query)
+        .match(/[\p{L}\p{N}]+/gu) ?? [];
+
+    if (queryWords.length === 0) {
+        return false;
+    }
+
+    let queryIndex = 0;
+
+    for (const word of titleWords) {
+        if (word.startsWith(queryWords[queryIndex])) {
+            queryIndex++;
+        }
+
+        if (queryIndex === queryWords.length) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 function getLocationOptions(): JobOption[] {
     const locationsCounts = new Map<string, number>();
 
     jobs.forEach((job) => {
-        const location = normalizeLocation(job.location);
+        const location = job.location;
 
         locationsCounts.set(
             location,
@@ -90,6 +127,26 @@ export function CareersHero() {
 
     const areaOptions = getAreaOptions();
     const locationOptions = getLocationOptions();
+
+    const filteredJobs = jobTitle.trim()
+        ? jobs.filter((job) =>
+            matchesJobTitle(job.title, jobTitle)
+        )
+        : [];
+
+    const filteredAreaOptions = jobTitle.trim()
+        ? areaOptions.filter((option) =>
+            matchesJobTitle(option.label, jobTitle)
+        )
+        : [];
+
+    const filteredLocationOptions = location.trim()
+        ? locationOptions.filter((option) =>
+            normalizeLocation(option.label).includes(
+                normalizeLocation(location)
+            )
+        )
+        : [];
 
     async function toogleVideoPlayback() {
         const video = videoRef.current;
@@ -205,7 +262,9 @@ export function CareersHero() {
                             isAreaListOpen
                                 ? styles.searchJobRevealOpen
                                 : "",
-                        ].filter(Boolean).join(" ")}
+                        ]
+                            .filter(Boolean)
+                            .join(" ")}
                     >
                         <div ref={areaDropdownRef}>
                             <div className={styles.searchField}>
@@ -228,16 +287,14 @@ export function CareersHero() {
                                         setIsAreaListOpen(true)
                                     }
                                     onKeyDown={(event) => {
-                                        if (
-                                            event.key === "Escape"
-                                        ) {
+                                        if (event.key === "Escape") {
                                             setIsAreaListOpen(false);
                                         }
                                     }}
                                     placeholder="Pesquise o nome do cargo"
                                     aria-label="Pesquise o nome do cargo"
                                     aria-expanded={isAreaListOpen}
-                                    aria-controls="carrers-area-list"
+                                    aria-controls="careers-area-list"
                                 />
 
                                 {jobTitle.length > 0 && (
@@ -262,51 +319,127 @@ export function CareersHero() {
                                         id="careers-area-heading"
                                         className={styles.dropdownTitle}
                                     >
-                                        Áreas de Atuação
+                                        {jobTitle.trim()
+                                            ? "Vagas"
+                                            : "Áreas de Atuação"}
                                     </p>
 
-                                    <ul className={styles.areaList}>
-                                        {areaOptions.map((option) => (
-                                            <li
-                                                key={option.label}
-                                                className={styles.areaItem}
-                                            >
-                                                <button
-                                                    type="button"
-                                                    className={styles.areaOption}
-                                                    onClick={() => {
-                                                        setJobTitle(
-                                                            option.label
-                                                        );
-                                                        setIsAreaListOpen(
-                                                            false
-                                                        );
-                                                    }}
+                                    {jobTitle.trim() ? (
+                                        <>
+                                            {filteredJobs.length > 0 && (
+                                                <ul className={styles.jobList}>
+                                                    {filteredJobs.map((job) => (
+                                                        <li
+                                                            key={job.id}
+                                                            className={styles.jobItem}
+                                                        >
+                                                            <button
+                                                                type="button"
+                                                                className={styles.jobOption}
+                                                                onClick={() => {
+                                                                    setJobTitle(job.title);
+                                                                    setIsAreaListOpen(false);
+                                                                }}
+                                                            >
+                                                                <span className={styles.jobTitle}>
+                                                                    {job.title}
+                                                                </span>
+
+                                                                <span className={styles.jobMetadata}>
+                                                                    <span>
+                                                                        <FiMapPin aria-hidden="true" />
+                                                                        {job.location}
+                                                                    </span>
+
+                                                                    <span>
+                                                                        <FiBriefcase aria-hidden="true" />
+                                                                        {job.area}
+                                                                    </span>
+                                                                </span>
+                                                            </button>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            )}
+
+                                            {filteredAreaOptions.length > 0 && (
+                                                <div className={styles.areaSearchResults}>
+                                                    <p className={styles.dropdownTitle}>
+                                                        Área
+                                                    </p>
+
+                                                    <ul className={styles.areaList}>
+                                                        {filteredAreaOptions.map((option) => (
+                                                            <li
+                                                                key={option.label}
+                                                                className={styles.areaItem}
+                                                            >
+                                                                <button
+                                                                    type="button"
+                                                                    className={styles.areaOption}
+                                                                    onClick={() => {
+                                                                        setJobTitle(option.label);
+                                                                        setIsAreaListOpen(false);
+                                                                    }}
+                                                                >
+                                                                    <FiBriefcase
+                                                                        className={styles.briefcaseIcon}
+                                                                        aria-hidden="true"
+                                                                    />
+
+                                                                    <span className={styles.optionLabel}>
+                                                                        {option.label}
+                                                                    </span>
+
+                                                                    <span className={styles.optionCount}>
+                                                                        {option.count}
+                                                                    </span>
+                                                                </button>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            )}
+
+                                            {filteredJobs.length === 0 &&
+                                                filteredAreaOptions.length === 0 && (
+                                                    <p className={styles.emptyMessage}>
+                                                        Nenhuma opção encontrada
+                                                    </p>
+                                                )}
+                                        </>
+                                    ) : (
+                                        <ul className={styles.areaList}>
+                                            {areaOptions.map((option) => (
+                                                <li
+                                                    key={option.label}
+                                                    className={styles.areaItem}
                                                 >
-                                                    <FiBriefcase
-                                                        className={styles.briefcaseIcon}
-                                                        aria-hidden="true"
-                                                    />
-
-                                                    <span
-                                                        className={
-                                                            styles.optionLabel
-                                                        }
+                                                    <button
+                                                        type="button"
+                                                        className={styles.areaOption}
+                                                        onClick={() => {
+                                                            setJobTitle(option.label);
+                                                            setIsAreaListOpen(false);
+                                                        }}
                                                     >
-                                                        {option.label}
-                                                    </span>
+                                                        <FiBriefcase
+                                                            className={styles.briefcaseIcon}
+                                                            aria-hidden="true"
+                                                        />
 
-                                                    <span
-                                                        className={
-                                                            styles.optionCount
-                                                        }
-                                                    >
-                                                        {option.count}
-                                                    </span>
-                                                </button>
-                                            </li>
-                                        ))}
-                                    </ul>
+                                                        <span className={styles.optionLabel}>
+                                                            {option.label}
+                                                        </span>
+
+                                                        <span className={styles.optionCount}>
+                                                            {option.count}
+                                                        </span>
+                                                    </button>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
                                 </div>
                             )}
                         </div>
@@ -320,7 +453,9 @@ export function CareersHero() {
                             isLocationListOpen
                                 ? styles.searchLocationRevealOpen
                                 : "",
-                        ].filter(Boolean).join(" ")}
+                        ]
+                            .filter(Boolean)
+                            .join(" ")}
                     >
                         <div ref={locationDropdownRef}>
                             <div className={styles.searchField}>
@@ -333,31 +468,23 @@ export function CareersHero() {
                                     type="text"
                                     name="location"
                                     value={location}
-                                    onChange={(event) => 
-                                        setLocation(
-                                            event.target.value
-                                        )
+                                    onChange={(event) =>
+                                        setLocation(event.target.value)
                                     }
                                     onFocus={() =>
                                         setIsLocationListOpen(true)
                                     }
-                                    onClick={() => 
+                                    onClick={() =>
                                         setIsLocationListOpen(true)
                                     }
                                     onKeyDown={(event) => {
-                                        if (
-                                            event.key === "Escape"
-                                        ) {
-                                            setIsLocationListOpen(
-                                                false
-                                            );
+                                        if (event.key === "Escape") {
+                                            setIsLocationListOpen(false);
                                         }
                                     }}
                                     placeholder="Pesquise a localização"
                                     aria-label="Pesquise a localização"
-                                    aria-expanded={
-                                        isLocationListOpen
-                                    }
+                                    aria-expanded={isLocationListOpen}
                                     aria-controls="careers-location-list"
                                 />
 
@@ -386,59 +513,80 @@ export function CareersHero() {
                                         Localização
                                     </p>
 
-                                    <ul
-                                        className={
-                                            styles.locationList
-                                        }
-                                    >
-                                        {locationOptions.map(
-                                            (option) => (
+                                    {location.trim() ? (
+                                        filteredLocationOptions.length > 0 ? (
+                                            <ul className={styles.locationList}>
+                                                {filteredLocationOptions.map(
+                                                    (option) => (
+                                                        <li
+                                                            key={option.label}
+                                                            className={styles.locationItem}
+                                                        >
+                                                            <button
+                                                                type="button"
+                                                                className={styles.locationOption}
+                                                                onClick={() => {
+                                                                    setLocation(option.label);
+                                                                    setIsLocationListOpen(false);
+                                                                }}
+                                                            >
+                                                                <span className={styles.optionLabel}>
+                                                                    {option.label}
+                                                                </span>
+
+                                                                <span className={styles.optionCount}>
+                                                                    {option.count}{" "}
+                                                                    {option.count === 1
+                                                                        ? "vaga"
+                                                                        : "vagas"}
+                                                                </span>
+                                                            </button>
+                                                        </li>
+                                                    )
+                                                )}
+                                            </ul>
+                                        ) : (
+                                            <p className={styles.emptyMessage}>
+                                                Nenhuma localização encontrada
+                                            </p>
+                                        )
+                                    ) : (
+                                        <ul className={styles.locationList}>
+                                            {locationOptions.map((option) => (
                                                 <li
                                                     key={option.label}
-                                                    className={
-                                                        styles.locationItem
-                                                    }
+                                                    className={styles.locationItem}
                                                 >
                                                     <button
                                                         type="button"
-                                                        className={
-                                                            styles.locationOption
-                                                        }
+                                                        className={styles.locationOption}
                                                         onClick={() => {
-                                                            setLocation(
-                                                                option.label
-                                                            );
-                                                            setIsLocationListOpen(
-                                                                false
-                                                            );
+                                                            setLocation(option.label);
+                                                            setIsLocationListOpen(false);
                                                         }}
                                                     >
-                                                        <span
-                                                            className={
-                                                                styles.optionLabel
-                                                            }
-                                                        >
+                                                        <span className={styles.optionLabel}>
                                                             {option.label}
                                                         </span>
 
-                                                        <span
-                                                            className={
-                                                                styles.optionCount
-                                                            }
-                                                        >
+                                                        <span className={styles.optionCount}>
                                                             {option.count}
                                                         </span>
                                                     </button>
                                                 </li>
-                                            )
-                                        )}
-                                    </ul>
+                                            ))}
+                                        </ul>
+                                    )}
                                 </div>
                             )}
                         </div>
                     </ScrollReveal>
 
-                    <ScrollReveal as="div" variant="right" className={styles.searchButtonReveal}>
+                    <ScrollReveal
+                        as="div"
+                        variant="right"
+                        className={styles.searchButtonReveal}
+                    >
                         <button
                             type="submit"
                             className={styles.searchButton}
