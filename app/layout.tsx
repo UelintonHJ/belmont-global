@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Roboto } from "next/font/google";
+
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
+
 import "./globals.css";
 
 const canela = localFont({
@@ -32,6 +35,13 @@ const wulkanDisplay = localFont({
   display: "swap",
 });
 
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-roboto",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Belmont Global",
   description: "Plataforma de Investimento Alternativo Global",
@@ -41,7 +51,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${canela.variable} ${titilliumWeb.variable} ${rtRondelle.variable} ${wulkanDisplay.variable} h-full antialiased`}
+      className={[
+        canela.variable, 
+        titilliumWeb.variable,
+        rtRondelle.variable, 
+        wulkanDisplay.variable,
+        roboto.variable,
+        "h-full", 
+        "antialiased",
+      ].join(" ")}
     >
       <body className="flex min-h-full flex-col">
         <Header />

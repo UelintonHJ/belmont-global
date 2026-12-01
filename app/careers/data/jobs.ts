@@ -222,7 +222,7 @@ export const jobs: Job[] = [
     {
         id: "JR101661",
         title: "Engenheiro de Software – Aplicações de Middle Office",
-        location: "Bengaluru (Bangalore), Karnataka, Índia",
+        location: "Bangalore, Karnataka, Índia",
         area: "Tecnologia",
         jobId: "JR101661",
         employmentType: "Efetivo",
@@ -233,7 +233,7 @@ export const jobs: Job[] = [
     {
         id: "JR101516",
         title: "Engenheiro Sênior de Confiabilidade de Sites (Senior Site Reliability Engineer)",
-        location: "São Paulo, Reino Unido",
+        location: "São Paulo, São Paulo, Brasil",
         area: "Tecnologia",
         jobId: "JR101516",
         employmentType: "Efetivo",

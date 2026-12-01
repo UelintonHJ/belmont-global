@@ -198,6 +198,17 @@
     appearance: none;
 }
 
+.searchJobReveal,
+.searchLocationReveal {
+    position: relative;
+    z-index: 1;
+}
+
+.searchJobRevealOpen,
+.searchLocationRevealOpen {
+    z-index: 10;
+}
+
 .searchJobReveal {
     --reveal-delay: 180ms;
 }
@@ -208,6 +219,139 @@
 
 .searchButtonReveal {
     --reveal-delay: 580ms;
+}
+
+.dropdown {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 8px);
+    left: 0;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 320px;
+    overflow-y: auto;
+
+    padding: 16px 18px;
+
+    border: 1px solid #d8d5d0;
+    border-radius: 3px;
+
+    background-color: var(--color-creamAlt);
+
+    box-shadow: 
+        0 8px 24px rgb(0 0 0 / 12%),
+        0 2px 6px rgb(0 0 0 / 5%);
+}
+
+.dropdownTitle {
+    margin: 0 0 12px;
+
+    color: #777777;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.areaList,
+.locationList {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.areaItem,
+.locationItem {
+    min-width: 0;
+} 
+
+.areaOption,
+.locationOption {
+    display: grid;
+    align-items: center;
+
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 4px;
+
+    border: 0;
+    border-radius: 2px;
+
+    background-color: transparent;
+    color: #393939;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: 
+        background-color 160ms ease,
+        color 160ms ease;
+}
+
+.areaOption {
+    grid-template-columns: 
+        13.33px
+        minmax(0, 1fr)
+        auto;
+
+        gap: 10px;
+}
+
+.briefcaseIcon {
+    display: block;
+
+    width: 13.33px;
+    height: 12.67px;
+
+    color: #393939;
+
+    transform: translateY(-1px);
+}
+
+.locationOption {
+    grid-template-columns: 
+        minmax(0, 1fr)
+        auto;
+
+        gap: 12px;
+}
+
+.optionLabel {
+    min-width: 0;
+
+    color: #393939;
+
+    overflow-wrap: anywhere;
+}
+
+.optionCount {
+    flex-shrink: 0;
+
+    color: #393939;
+    white-space: nowrap;
+}
+
+.areaOption:hover,
+.locationOption:hover {
+    background-color: var(--color-cream);
+}
+
+.areaOption:focus-visible,
+.locationOption:focus-visible {
+    outline: 2px solid var(--color-turquoise);
+    outline-offset: 2px;
 }
 
 .clearButton {
@@ -293,6 +437,24 @@
     color: var(--color-navy-def);
 }
 
+.dropdown::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dropdown::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+.dropdown::-webkit-scrollbar-thumb {
+    border-radius: 6px;
+    background-color: #c9c5be;
+}
+
+.dropdown {
+    scrollbar-width: thin;
+    scrollbar-color: #c9c5be transparent;
+}
+
 @media (max-width: 900px) {
     .hero {
         min-height: clamp(790px, 100svh, 910px);
@@ -351,6 +513,25 @@
     .searchButton {
         grid-column: auto;
     }
+
+    .dropdown {
+        max-height: 280px;
+        padding: 14px 16px;
+    }
+
+    .areaOption,
+    .locationOption {
+        min-height: 44px;
+        padding-block: 10px;
+    }
+
+    .areaOption {
+        gap: 8px;
+    }
+
+    .locationOption {
+        gap: 8px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -361,7 +542,9 @@
 
 @media (prefers-reduced-motion: reduce) {
     .playbackButton,
-    .searchButton {
+    .searchButton,
+    .areaOption,
+    .locationOptio {
         transition: none;
-    }
+    } 
 }
