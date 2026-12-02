@@ -128,7 +128,12 @@ export function Header() {
                     aria-label="Navegação principal"
                 >
                     {navigationLinks.map((link) => {
-                        const isActive = pathname === link.href;
+                        const isActive = pathname === link.href || 
+                            (
+                                link.href === "/careers" &&
+                                pathname.startsWith("/careers/")
+                            );
+                            
                         const isDigitalActive =
                             isActive && link.href === "/bg-digital";
 

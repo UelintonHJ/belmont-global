@@ -18,7 +18,11 @@ export function FooterLink({
     variant = "default", 
 }: FooterLinkProps) {
     const pathname = usePathname();
-    const isActive = pathname === href;
+    const isActive = pathname === href || 
+        (
+            href === "/careers" &&
+            pathname.startsWith("/careers/")
+        );
 
     const linkClassName =
         variant === "digital"

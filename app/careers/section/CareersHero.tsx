@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
     FiBriefcase,
     FiMapPin,
@@ -112,6 +113,8 @@ function getLocationOptions(): JobOption[] {
 }
 
 export function CareersHero() {
+    const router = useRouter();
+
     const videoRef = useRef<HTMLVideoElement>(null);
 
     const areaDropdownRef = useRef<HTMLDivElement>(null);
@@ -147,6 +150,14 @@ export function CareersHero() {
             )
         )
         : [];
+
+    function handleAreaSelection(area: string) {
+        setIsAreaListOpen(false);
+
+        router.push(
+            `/careers/vagas/?area=${encodeURIComponent(area)}`
+        );
+    }
 
     async function toogleVideoPlayback() {
         const video = videoRef.current;
@@ -276,6 +287,11 @@ export function CareersHero() {
                                 <input
                                     type="search"
                                     name="jobTitle"
+                                    role="combobox"
+                                    aria-autocomplete="list"
+                                    aria-haspopup="listbox"
+                                    aria-expanded={isAreaListOpen}
+                                    aria-controls="careers-area-list"
                                     value={jobTitle}
                                     onChange={(event) =>
                                         setJobTitle(event.target.value)
@@ -293,8 +309,6 @@ export function CareersHero() {
                                     }}
                                     placeholder="Pesquise o nome do cargo"
                                     aria-label="Pesquise o nome do cargo"
-                                    aria-expanded={isAreaListOpen}
-                                    aria-controls="careers-area-list"
                                 />
 
                                 {jobTitle.length > 0 && (
@@ -378,8 +392,7 @@ export function CareersHero() {
                                                                     type="button"
                                                                     className={styles.areaOption}
                                                                     onClick={() => {
-                                                                        setJobTitle(option.label);
-                                                                        setIsAreaListOpen(false);
+                                                                        handleAreaSelection(option.label)
                                                                     }}
                                                                 >
                                                                     <FiBriefcase
@@ -419,8 +432,7 @@ export function CareersHero() {
                                                         type="button"
                                                         className={styles.areaOption}
                                                         onClick={() => {
-                                                            setJobTitle(option.label);
-                                                            setIsAreaListOpen(false);
+                                                            handleAreaSelection(option.label)
                                                         }}
                                                     >
                                                         <FiBriefcase
@@ -467,6 +479,11 @@ export function CareersHero() {
                                 <input
                                     type="text"
                                     name="location"
+                                    role="combobox"
+                                    aria-autocomplete="list"
+                                    aria-haspopup="listbox"
+                                    aria-expanded={isLocationListOpen}
+                                    aria-controls="careers-location-list"
                                     value={location}
                                     onChange={(event) =>
                                         setLocation(event.target.value)
@@ -484,8 +501,6 @@ export function CareersHero() {
                                     }}
                                     placeholder="Pesquise a localização"
                                     aria-label="Pesquise a localização"
-                                    aria-expanded={isLocationListOpen}
-                                    aria-controls="careers-location-list"
                                 />
 
                                 {location.length > 0 && (
