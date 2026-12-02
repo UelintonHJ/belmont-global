@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { connection } from "next/server";
+
+import vagasStyle from "./styles/VagasHero.module.css";
 
 import { jobs } from "../data/jobs";
+import { VagasHero } from "./sections/VagasHero";
 
 type CareersJobsSearchParams = {
     area?: string | string[];
@@ -58,20 +60,32 @@ export async function generateMetadata({
     };
 }
 
-async function DynamicMarker() {
-    await connection();
+async function VagasContent({
+    searchParams,
+}: CareersJobsPageProps) {
+    const params = await searchParams;
+    const selectedArea = getSelectedArea(params);
 
-    return null;
+    return (
+        <main className={vagasStyle.page}>
+            <VagasHero
+                area={selectedArea ?? "Oportunidades"}
+            />
+        </main>
+    );
 }
 
-export default async function CareersJobsPage() {
+export default async function CareersJobsPage({
+    searchParams,
+}: CareersJobsPageProps) {
     return (
-        <>
-            <main></main>
-
-            <Suspense fallback={null}>
-                <DynamicMarker />
-            </Suspense>
-        </>
+        <Suspense fallback={
+            <main className={vagasStyle.page}>
+                <VagasHero area="Oportunidades" />
+            </main>
+        }
+        >
+            <VagasContent searchParams={searchParams} />
+        </Suspense>
     );
 }
