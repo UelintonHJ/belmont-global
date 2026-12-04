@@ -4,7 +4,9 @@ import type { Metadata } from "next";
 import vagasStyle from "./styles/VagasHero.module.css";
 
 import { jobs } from "../data/jobs";
+
 import { VagasHero } from "./sections/VagasHero";
+import { VagasContent } from "./sections/VagasContent";
 
 type CareersJobsSearchParams = {
     area?: string | string[];
@@ -60,7 +62,7 @@ export async function generateMetadata({
     };
 }
 
-async function VagasContent({
+async function VagasPageContent({
     searchParams,
 }: CareersJobsPageProps) {
     const params = await searchParams;
@@ -70,6 +72,11 @@ async function VagasContent({
         <main className={vagasStyle.page}>
             <VagasHero
                 area={selectedArea ?? "Oportunidades"}
+            />
+
+            <VagasContent
+                key={selectedArea ?? "all"}
+                initialArea={selectedArea}
             />
         </main>
     );
@@ -85,7 +92,7 @@ export default async function CareersJobsPage({
             </main>
         }
         >
-            <VagasContent searchParams={searchParams} />
+            <VagasPageContent searchParams={searchParams} />
         </Suspense>
     );
 }
