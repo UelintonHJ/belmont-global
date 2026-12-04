@@ -7,6 +7,7 @@ import { jobs } from "../data/jobs";
 
 import { VagasHero } from "./sections/VagasHero";
 import { VagasContent } from "./sections/VagasContent";
+import { CareersPortalLinks } from "../section/CareersPortalLinks";
 
 type CareersJobsSearchParams = {
     area?: string | string[];
@@ -78,6 +79,8 @@ async function VagasPageContent({
                 key={selectedArea ?? "all"}
                 initialArea={selectedArea}
             />
+
+            <CareersPortalLinks />
         </main>
     );
 }
