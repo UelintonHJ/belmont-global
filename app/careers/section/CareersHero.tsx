@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -347,13 +349,9 @@ export function CareersHero() {
                                                             key={job.id}
                                                             className={styles.jobItem}
                                                         >
-                                                            <button
-                                                                type="button"
+                                                            <Link
+                                                                href={`/careers/vagas/${encodeURIComponent(job.id)}`}
                                                                 className={styles.jobOption}
-                                                                onClick={() => {
-                                                                    setJobTitle(job.title);
-                                                                    setIsAreaListOpen(false);
-                                                                }}
                                                             >
                                                                 <span className={styles.jobTitle}>
                                                                     {job.title}
@@ -370,7 +368,7 @@ export function CareersHero() {
                                                                         {job.area}
                                                                     </span>
                                                                 </span>
-                                                            </button>
+                                                            </Link>
                                                         </li>
                                                     ))}
                                                 </ul>
