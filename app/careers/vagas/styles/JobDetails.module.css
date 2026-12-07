@@ -111,7 +111,7 @@
 
     color: #ffffff;
 
-    transform: translateY(-1);
+    transform: translateY(-1px);
 }
 
 .metadata span {
@@ -228,6 +228,150 @@
     line-height: 1.5;
 }
 
+.descriptionSection {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 48px 6vw 64px;
+
+    background-color: var(--color-creamAlt, #f6f5f2);
+    color: #393939;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+}
+
+.descriptionContainer {
+    width: 100%;
+    max-width: var(--container-7xl, 1280px);
+    margin-inline: auto;
+}
+
+.descriptionTitle {
+    margin: 0 0 28px;
+
+    color: #393939;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.descriptionContent {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+}
+
+.descriptionHeading {
+    margin: 4px 0 -8px;
+
+    color: #393939;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.descriptionHeading strong {
+    font-weight: 700;
+}
+
+.descriptionList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin: 0;
+
+    padding-inline-start: 24px;
+
+    list-style-type: disc;
+    list-style-position: outside;
+
+    color: #393939;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.descriptionListItem {
+    padding-inline-start: 2px;
+
+    color: #393939;
+
+    overflow-wrap: anywhere;
+}
+
+.descriptionListItem::marker {
+    color: #393939;
+    font-size: 1em;
+}
+
+.descriptionAttention {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 16px 20px;
+
+    border-left: 4px solid #b7791f;
+    border-radius: 2px;
+
+    background-color: #f0e9dc;
+    color: #393939;
+}
+
+.descriptionAttentionLabel {
+    color: #704714;
+    
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.descriptionAttentionText {
+    margin: 0;
+
+    color: #393939;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.descriptionParagraph {
+    margin: 0;
+
+    color: #393939;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.descriptionUnavailable {
+    margin: 0;
+
+    color: #393939;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
 @media (max-width: 900px) {
     .hero {
         height: 420px;
@@ -243,6 +387,10 @@
 
     .jobTitle {
         font-size: 32px;
+    }
+
+    .descriptionSection {
+        padding: 40px 5vw 56px;
     }
 }
 
@@ -287,6 +435,18 @@
     .applyButton {
         min-height: 48px;
         padding-inline: 20px;
+    }
+
+    .descriptionSection {
+        padding: 36px 24px 48px;
+    }
+
+    .descriptionTitle {
+        margin-bottom: 24px;
+    }
+
+    .descriptionContent {
+        gap: 18px;
     }
 }
 

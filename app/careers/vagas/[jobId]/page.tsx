@@ -14,6 +14,7 @@ import {
 import { jobs } from "../../data/jobs";
 
 import { JobDetailsActions } from "../sections/JobDetailsActions";
+import { JobDescription } from "../sections/JobDescription";
 
 import styles from "../styles/JobDetails.module.css";
 
@@ -25,6 +26,33 @@ type JobDetailsPageProps = {
 
 function getJobById(jobId: string) {
     return jobs.find((job) => job.id === jobId)
+}
+
+async function getJobDescription(
+    jobId: string
+): Promise<string | null> {
+    const url = 
+        `https://raw.githubusercontent.com/` + 
+        `UelintonHJ/` +
+        `informacoes-detalhadas-vagas-belmont-global/` +
+        `main/vagas-belmont-global/` +
+        `${encodeURIComponent(jobId)}.txt`;
+
+    try {
+        const response = await fetch(url, {
+            cache: "no-store",
+        });
+
+        if (!response.ok) {
+            return null;
+        }
+
+        const description = await response.text();
+
+        return description.trim() || null;
+    } catch {
+        return null;
+    }
 }
 
 export function generateStaticParams() {
@@ -62,6 +90,8 @@ async function JobDetails({
     if (!job) {
         notFound();
     }
+
+    const description = await getJobDescription(job.id);
 
     return (
         <main className={styles.page}>
@@ -118,6 +148,11 @@ async function JobDetails({
                     </JobDetailsActions>
                 </div>
             </section>
+
+            <JobDescription 
+                description={description} 
+                fallbackDescription={job.description}
+            />
         </main>
     );
 }

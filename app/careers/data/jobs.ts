@@ -99,15 +99,15 @@ export const jobs: Job[] = [
             "Buscamos um estagiário motivado para integrar nosso Programa de Estágio Fora de Época (3 a 6 meses), Belmont Global, atuando diretamente em análises financeiras aplicadas ao mundo real e no desenvolvimento de soluções impulsionadas por inteligência artificial. O estagiário trabalhará em colaboração com os times de front-office, construindo pipelines de dados e dando suporte à tomada de decisão de portfólio. Perfil ideal para estudantes no penúltimo ano de graduação ou alunos doutorados com sólida bagagem quantitativa e técnica.",
     },
     {
-        id: "JR101619",
-        title: "Programa de Estágio de Verão 2027 – Trading Sistemático",
-        location: "Londres, Reino Unido",
-        area: "Programa de Formação",
-        jobId: "JR101619",
-        employmentType: "Estágio (Prazo Determinado) / Trainee",
+        id: "JR101683",
+        title: "Detecção de Ameaças Internas",
+        location: "São Paulo, Brasil",
+        area: "Tecnologia",
+        jobId: "JR101683",
+        employmentType: "Efetivo",
         schedule: "Período Integral",
         description: 
-            "Buscamos candidatos ambiciosos para integrar nosso Programa de Estágio de Verão de 10 Semanas em Trading Sistemático na Belmont Global, em Londres. Obtenha experiência prática no mercado financeiro, em estratégias de trading e na gestão de riscos. Perfil ideal para profissionais com forte bagagem quantitativa, domínio de programação e paixão pelo setor finaceiro.",
+            "Estamos contratando um Líder de Detecção de Ameaças Internas para impulsionar o desenvolvimento e a execução das nossas capacidades de detecção de riscos internos. O profissional será responsável por liderar exercícios em equipe, simular ataques e criar conteúdos de detecção em diversas ferramentas de segurança. Esta posição é ideal para profissionais sêniores de segurança com forte domínio de scripting e sólida experiência em engenharia de detecção (detection engineering).",
     },
     {
         id: "JR101605",
