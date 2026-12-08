@@ -1,0 +1,236 @@
+.jobNavigation {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 2vw;
+
+    background-color: #ffffff;
+    color: #212529;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+}
+
+.jobNavigationInner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: var(--container-7xl, 1280px);
+    margin-inline: auto;
+}
+
+.jobNavigationLink,
+.jobNavigationDisabled {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    min-height: 44px;
+
+    color: #212529;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    text-decoration: none;
+}
+
+.jobNavigationLink {
+    cursor: pointer;
+}
+
+.jobNavigationLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.jobNavigationLink svg,
+.jobNavigationDisabled svg {
+    display: block;
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+}
+
+.jobNavigationLink:focus-visible {
+    outline: 2px solid #212529;
+    outline-offset: 4px;
+}
+
+.jobNavigationDisabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.stickyBar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 999;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+
+    transform: translateY(-12px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: 
+        transform 320ms cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 240ms ease,
+        visibility 0s linear 320ms;
+}
+
+.stickyBarVisible {    
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition: 
+        transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 280ms ease-out,
+        visibility 0s linear 0s;
+}
+
+.stickyInner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    width: 100%;
+    max-width: var(--container-7xl, 1280px);
+    margin-inline: auto;
+
+    box-sizing: border-box;
+    padding: 10px 6vw;
+
+    transition: padding-top 150ms ease;
+}
+
+.stickyBar[data-header-visible="true"] .stickyInner {
+    padding-top: 22px;
+}
+
+.stickyTitle {
+    min-width: 0;
+    margin: 0;
+
+    color: #393939;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
+}
+
+.stickyActions {
+    display: flex;
+    flex: 0 0 auto;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+}
+
+.stickyActions .stickyApplyButton {
+    border-color: #212529;
+    border-radius: 3px;
+
+    background-color: var(--color-night-def);
+    color: #ffffff;
+}
+
+.stickyActions .stickyApplyButton:hover {
+    background-color: var(--color-slate);
+    color: #ffffff;
+}
+
+.stickyActions .stickyActionButton:focus-visible {
+    outline: 2px solid #212529;
+    outline-offset: 4px;
+}
+
+.stickyActions .stickyFavoriteButton {
+    background-color: #ffffff;
+    border-color: #212529;
+    border-radius: 3px;
+}
+
+.stickyActions .stickyFavoriteButton:hover {
+    background-color: var(--color-night-def);
+    color: #ffffff;
+}
+
+.stickyMessage {
+    width: 100%;
+    max-width: var(--container-7xl, 1280px);
+    box-sizing: border-box;
+
+    margin: 0 auto;
+    padding: 0 6vw 12px;
+
+    color: #212529;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+    .stickyInner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+
+        padding: 12px 5vw;
+    }
+
+    .stickyActions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+
+        width: 100%;
+    }
+
+    .stickyMessage {
+        padding-inline: 5vw;
+    }
+}
+
+@media (max-width: 560px) {
+    .jobNavigation {
+        padding: 12px 20px;
+    }
+
+    .stickyInner {
+        padding: 12px 20px;
+    }
+
+    .stickyActions {
+        gap: 8px;
+    }
+
+    .stickyMessage {
+        padding-inline: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stickyBar,
+    .stickyBarVisible,
+    .stickyInner {
+        transition: none;
+    }
+}

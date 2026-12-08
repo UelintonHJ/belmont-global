@@ -233,7 +233,7 @@
     box-sizing: border-box;
     padding: 48px 6vw 64px;
 
-    background-color: var(--color-creamAlt, #f6f5f2);
+    background-color: var(--color-white);
     color: #393939;
 
     font-family: var(--font-roboto), Arial, sans-serif;

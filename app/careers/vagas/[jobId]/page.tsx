@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import Link from "next/link";
 
 import { FaGraduationCap } from "react-icons/fa6";
 
 import {
     FiBriefcase,
     FiCalendar,
+    FiChevronLeft,
+    FiChevronRight,
     FiMapPin,
     FiUser,
 } from "react-icons/fi";
@@ -17,6 +20,7 @@ import { JobDetailsActions } from "../sections/JobDetailsActions";
 import { JobDescription } from "../sections/JobDescription";
 
 import styles from "../styles/JobDetails.module.css";
+import interactionsStyles from "../styles/JobDetailsInteractions.module.css";
 
 type JobDetailsPageProps = {
     params: Promise<{
@@ -93,6 +97,20 @@ async function JobDetails({
 
     const description = await getJobDescription(job.id);
 
+    const currentJobIndex = jobs.findIndex(
+        (item) => item.id === job.id
+    );
+
+    const previousJob =
+        currentJobIndex > 0
+            ? jobs[currentJobIndex - 1]
+            : null;
+
+    const nextJob =
+        currentJobIndex < jobs.length - 1
+            ? jobs[currentJobIndex + 1]
+            : null;
+
     return (
         <main className={styles.page}>
             <div
@@ -148,6 +166,55 @@ async function JobDetails({
                     </JobDetailsActions>
                 </div>
             </section>
+
+            <nav 
+                className={interactionsStyles.jobNavigation}
+                aria-label="Navegação entre oportunidades"
+            >
+                <div
+                    className={interactionsStyles.jobNavigationInner}
+                >
+                    {previousJob ? (
+                        <Link
+                            href={`/careers/vagas/${previousJob.id}`}
+                            className={interactionsStyles.jobNavigationLink}
+                        >
+                            <FiChevronLeft aria-hidden="true" />
+
+                            <span>Anterior</span>
+                        </Link>
+                    ) : (
+                    <span
+                        className={interactionsStyles.jobNavigationDisabled}
+                        aria-disabled="true"
+                    >
+                        <FiChevronLeft aria-hidden="true" />
+
+                        <span>Anterior</span>
+                    </span>
+                )}
+
+                {nextJob ? (
+                    <Link 
+                        href={`/careers/vagas/${nextJob.id}`}
+                        className={interactionsStyles.jobNavigationLink}
+                    >
+                        <span>Próximo</span>
+
+                        <FiChevronRight aria-hidden="true" />
+                    </Link>
+                    ) : (
+                    <span
+                        className={interactionsStyles.jobNavigationDisabled}
+                        aria-disabled="true"
+                    >
+                        <span>Próximo</span>
+
+                        <FiChevronRight aria-hidden="true" />
+                    </span>
+                    )}
+                </div>
+            </nav>
 
             <JobDescription 
                 description={description} 
