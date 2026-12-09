@@ -14,13 +14,15 @@ import {
     FiUser,
 } from "react-icons/fi";
 
-import { jobs } from "../../data/jobs";
+import { jobs, type Job } from "../../data/jobs";
 
 import { JobDetailsActions } from "../sections/JobDetailsActions";
 import { JobDescription } from "../sections/JobDescription";
+import { JobDetailsAside } from "../sections/JobDetailsAside";
 
 import styles from "../styles/JobDetails.module.css";
 import interactionsStyles from "../styles/JobDetailsInteractions.module.css";
+import contentStyles from "../styles/JobDetailsContent.module.css";
 
 type JobDetailsPageProps = {
     params: Promise<{
@@ -32,11 +34,41 @@ function getJobById(jobId: string) {
     return jobs.find((job) => job.id === jobId)
 }
 
+function getSimilarJobs(currentJob: Job): Job[] {
+    return jobs
+        .filter((job) => job.id !== currentJob.id)
+        .map((job, index) => {
+            let score = 0;
+
+            if (job.area === currentJob.area) {
+                score += 4;
+            }
+
+            if (job.employmentType === currentJob.employmentType) {
+                score += 3;
+            }
+
+            if (job.location === currentJob.location) {
+                score += 1;
+            }
+
+            return {
+                job,
+                index,
+                score,
+            };
+        })
+        .filter(({ score }) => score >= 4)
+        .sort((a, b) => b.score - a.score || a.index - b.index)
+        .slice(0, 3)
+        .map(({ job }) => job);
+}
+
 async function getJobDescription(
     jobId: string
 ): Promise<string | null> {
-    const url = 
-        `https://raw.githubusercontent.com/` + 
+    const url =
+        `https://raw.githubusercontent.com/` +
         `UelintonHJ/` +
         `informacoes-detalhadas-vagas-belmont-global/` +
         `main/vagas-belmont-global/` +
@@ -111,6 +143,8 @@ async function JobDetails({
             ? jobs[currentJobIndex + 1]
             : null;
 
+    const similarJobs = getSimilarJobs(job);
+
     return (
         <main className={styles.page}>
             <div
@@ -167,7 +201,7 @@ async function JobDetails({
                 </div>
             </section>
 
-            <nav 
+            <nav
                 className={interactionsStyles.jobNavigation}
                 aria-label="Navegação entre oportunidades"
             >
@@ -184,42 +218,46 @@ async function JobDetails({
                             <span>Anterior</span>
                         </Link>
                     ) : (
-                    <span
-                        className={interactionsStyles.jobNavigationDisabled}
-                        aria-disabled="true"
-                    >
-                        <FiChevronLeft aria-hidden="true" />
+                        <span
+                            className={interactionsStyles.jobNavigationDisabled}
+                            aria-disabled="true"
+                        >
+                            <FiChevronLeft aria-hidden="true" />
 
-                        <span>Anterior</span>
-                    </span>
-                )}
+                            <span>Anterior</span>
+                        </span>
+                    )}
 
-                {nextJob ? (
-                    <Link 
-                        href={`/careers/vagas/${nextJob.id}`}
-                        className={interactionsStyles.jobNavigationLink}
-                    >
-                        <span>Próximo</span>
+                    {nextJob ? (
+                        <Link
+                            href={`/careers/vagas/${nextJob.id}`}
+                            className={interactionsStyles.jobNavigationLink}
+                        >
+                            <span>Próximo</span>
 
-                        <FiChevronRight aria-hidden="true" />
-                    </Link>
+                            <FiChevronRight aria-hidden="true" />
+                        </Link>
                     ) : (
-                    <span
-                        className={interactionsStyles.jobNavigationDisabled}
-                        aria-disabled="true"
-                    >
-                        <span>Próximo</span>
+                        <span
+                            className={interactionsStyles.jobNavigationDisabled}
+                            aria-disabled="true"
+                        >
+                            <span>Próximo</span>
 
-                        <FiChevronRight aria-hidden="true" />
-                    </span>
+                            <FiChevronRight aria-hidden="true" />
+                        </span>
                     )}
                 </div>
             </nav>
 
-            <JobDescription 
-                description={description} 
-                fallbackDescription={job.description}
-            />
+            <div className={contentStyles.contentLayout}>
+                <JobDescription
+                    description={description}
+                    fallbackDescription={job.description}
+                />
+
+                <JobDetailsAside similarJobs={similarJobs} />
+            </div>
         </main>
     );
 }

@@ -1,0 +1,579 @@
+.aside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: #393939;
+    font-family: var(--font-roboto), Arial, sans-serif;
+}
+
+.aboutCard,
+.alertCard,
+.recommendationCard,
+.similarCard,
+.shareCard {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 24px;
+
+    background-color: #ffffff;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.10);
+}
+
+.aboutTitle,
+.alertTitle,
+.recommendationTitle,
+.similarTitle,
+.shareTitle {
+    margin: 0;
+
+    color: #141c25;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.aboutSubtitle {
+    margin: 18px 0 12px;
+
+    color: #393939;
+
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.aboutContent {
+    max-height: 190px;
+    overflow: hidden;
+
+    transition: max-height 300ms ease;
+}
+
+.aboutContentExpanded {
+    max-height: 2000px;
+}
+
+.aboutParagraph {
+    margin: 0 0 14px;
+
+    color: #393939;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+}
+
+.aboutSectionTitle {
+    margin: 20px 0 10px;
+
+    color: #141c25;
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.aboutToggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 14px;
+    padding: 4px 0;
+
+    border: 0;
+    background: transparent;
+    color: #141c25;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+
+.aboutToggle svg {
+    width: 16px;
+    height: 16px;
+}
+
+.aboutToggle:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.aboutToggle:focus-visible,
+.manageAlerts:focus-visible,
+.legalLink:focus-visible {
+    outline: 2px solid #141c25;
+    outline-offset: 4px;
+}
+
+.alertDescription,
+.recommendationText {
+    margin: 12px 0 20px;
+
+    color: #555555;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.alertForm {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.emailLabel {
+    color: #393939;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.requiredMark {
+    margin-left: 3px;
+    color: #c62828;
+}
+
+.emailInput {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    box-sizing: border-box;
+    padding: 0 12px;
+
+    border: 1px solid #bdbdbd;
+    border-radius: 0;
+
+    background-color: #ffffff;
+    color: #212529;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 14px;
+}
+
+.emailInput::placeholder {
+    color: #777777;
+    opacity: 1;
+}
+
+.emailInput:focus-visible {
+    outline: 2px solid #141c25;
+    outline-offset: 2px;
+}
+
+.consentLabel {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    align-items: start;
+    gap: 9px;
+
+    color: #555555;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.55;
+
+    cursor: pointer;
+}
+
+.consentLabel input {
+    width: 15px;
+    height: 15px;
+    margin: 2px 0 0;
+
+    accent-color: #141c25;
+}
+
+.consentLabel input:focus-visible {
+    outline: 2px solid #141c25;
+    outline-offset: 3px;
+}
+
+.legalLink {
+    color: #212529;
+    text-decoration: underline;
+    text-underline-offset: 1px;
+}
+
+.alertSubmit,
+.recommendationButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    padding: 10px 16px;
+
+    border: 1px solid #141c25;
+    border-radius: 0;
+
+    background-color: var(--color-night-def);
+    color: #ffffff;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: 
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.alertSubmit:hover,
+.recommendationButton:hover {
+    border-color: var(--color-slate);
+    background-color: var(--color-slate);
+}
+
+.alertSubmit:focus-visible,
+.recommendationButton:focus-visible {
+    outline: 2px solid #141c25;
+    outline-offset: 4px;
+}
+
+.manageAlerts {
+    display: block;
+
+    margin: 16px auto 0;
+    padding: 4px 0;
+
+    border: 0;
+    background: transparent;
+    color: #393939;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 13px;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+}
+
+.recommendationCard {
+    background-color: #f7f9fb;
+}
+
+.recommendationText {
+    margin-bottom: 18px;
+}
+
+.similarCard {
+    padding-bottom: 8px;
+}
+
+.similarTitle {
+    margin-bottom: 8px;
+}
+
+.similarList {
+    display: flex;
+    flex-direction: column;
+}
+
+.similarJob {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 20px;
+
+    border-top: 1px solid #d1d5db;
+}
+
+.similarJobTitle {
+    margin: 0;
+
+    color: #141c25;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.similarJobTitle a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.similarJobTitle a:hover {
+    text-decoration: underline;
+    text-underline-offset: 1px;
+}
+
+.similarJobTitle a:focus-visible {
+    outline: 2px solid #141c25;
+    outline-offset: 3px;
+}
+
+.jobMetadata {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    color: #555555;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.jobMetadata span {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.jobMetadata svg {
+    flex-shrink: 0;
+
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+
+    color: #555555;
+}
+
+.jobDescription {
+    display: -webkit-box;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    color: #555555;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.jobActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.applyButton {
+    flex: 1;
+
+    min-height: 40px;
+    padding: 8px 12px;
+
+    border: 1px solid #141c25;
+    border-radius: 0;
+
+    background-color: var(--color-night-def);
+    color: #ffffff;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background-color 180ms ease;
+}
+
+.applyButton:hover {
+    background-color: var(--color-slate);
+    border-color: var(--color-slate)
+}
+
+.saveButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #bdbdbd;
+    border-radius: 50%;
+
+    background-color: #ffffff;
+    color: var(--color-night-def);
+
+    cursor: pointer;
+
+    transition: 
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+}
+
+.saveButton svg {
+    width: 17px;
+    height: 17px;
+}
+
+.saveButton:hover,
+.saveButton[aria-pressed="true"] {
+    background-color: var(--color-night-def);
+    border-color: var(--color-night-def);
+    color: #ffffff;
+}
+
+.applyButton:focus-visible,
+.saveButton:focus-visible {
+    outline: 2px solid #141c25;
+    outline-offset: 3px;
+}
+
+.emptySimilarJobs {
+    margin: 16px 0;
+
+    color: #555555;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.shareCard {
+    padding-bottom: 20px;
+}
+
+.shareActions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.shareButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #bdbdbd;
+    border-radius: 50%;
+
+    background-color: #ffffff;
+    color: var(--color-night-def);
+
+    cursor: pointer;
+
+    transition: 
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+}
+
+.shareButton svg {
+    width: 17px;
+    height: 17px;
+}
+
+.shareButton:hover {
+    border-color: var(--color-night-def);
+    background-color: var(--color-night-def);
+    color: #ffffff;
+}
+
+.shareButton:focus-visible {
+    outline: 2px solid #141c25;
+    outline-offset: 3px;
+}
+
+.formMessage {
+    margin: 12px 0 0;
+
+    color: #555555;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    .aside {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 20px;
+    }
+
+    .aboutCard,
+    .similarCard {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .aside {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .aboutCard,
+    .alertCard,
+    .recommendationCard,
+    .similarCard,
+    .shareCard {
+        padding: 20px;
+    }
+
+    .aboutTitle,
+    .alertTitle,
+    .recommendationTitle,
+    .similarTitle,
+    .shareTitle {
+        font-size: 20px;
+    }
+
+    .aboutContent {
+        max-height: 210px;
+    }
+
+    .aboutContentExpanded {
+        max-height: 2000px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aboutContent,
+    .alertSubmit,
+    .recommendationButton,
+    .applyButton,
+    .saveButton,
+    .shareButton {
+        transition: none;
+    }
+}
