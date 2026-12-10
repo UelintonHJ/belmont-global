@@ -16,6 +16,8 @@ import {
 
 import { jobs, type Job } from "../../data/jobs";
 
+import { CareersPortalLinks } from "../../section/CareersPortalLinks";
+
 import { JobDetailsActions } from "../sections/JobDetailsActions";
 import { JobDescription } from "../sections/JobDescription";
 import { JobDetailsAside } from "../sections/JobDetailsAside";
@@ -258,6 +260,8 @@ async function JobDetails({
 
                 <JobDetailsAside similarJobs={similarJobs} />
             </div>
+
+            <CareersPortalLinks />
         </main>
     );
 }
