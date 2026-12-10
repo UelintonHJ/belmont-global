@@ -18,20 +18,34 @@
 
     background-color: var(--color-night-def);
 
-    background-image: 
-        linear-gradient(
-            90deg,
+    background-image:
+        linear-gradient(90deg,
             rgb(26 32 46 / 68%) 0%,
             rgb(26 32 46 / 42%) 55%,
-            rgb(26 32 46 / 30%) 100%
-        ),
+            rgb(26 32 46 / 30%) 100%),
         url("/images/contactAndLocations-img.webp");
 
-        background-size: cover;
-        background-position: center center;
-        background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
 
-        color: var(--color-white);
+    color: var(--color-white);
+}
+
+.searchHero {
+    box-sizing: border-box;
+
+    height: 330px;
+    min-height: 330px;
+
+    padding-block: 40px;
+
+    background-image:
+        linear-gradient(90deg,
+            rgb(26 32 46 / 68%) 0%,
+            rgb(26 32 46 / 42%) 55%,
+            rgb(26 32 46 / 30%) 100%),
+        url("/images/search-jobs.jpeg");
 }
 
 .content {
@@ -40,7 +54,7 @@
 
     width: 100%;
     max-width: var(--container-7xl, 1280px);
-    
+
     margin-inline: auto;
 }
 
@@ -63,6 +77,10 @@
 @media (max-width: 900px) {
     .hero {
         padding: 48px 5vw;
+    }
+
+    .searchHero {
+        height: auto;
     }
 
     .title {

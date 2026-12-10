@@ -265,7 +265,10 @@ export function CareersHero() {
                 <form
                     className={styles.searchForm}
                     role="search"
-                    onSubmit={(event) => event.preventDefault()}
+                    onSubmit={(event) => {
+                        event.preventDefault();
+                        router.push("/careers/vagas");
+                    }}
                 >
                     <ScrollReveal
                         as="div"

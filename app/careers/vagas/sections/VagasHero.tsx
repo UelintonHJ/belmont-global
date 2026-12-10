@@ -22,6 +22,7 @@ type JobOption = {
 
 type VagasHeroProps = {
     area: string;
+    isSearchPage: boolean;
 };
 
 function getAreaOptions(): JobOption[] {
@@ -109,7 +110,10 @@ function getLocationOptions(): JobOption[] {
         });
 }
 
-export function VagasHero({ area }: VagasHeroProps) {
+export function VagasHero({ 
+    area, 
+    isSearchPage 
+}: VagasHeroProps) {
     const router = useRouter();
 
     const areaDropdowRef = useRef<HTMLDivElement>(null);
@@ -191,7 +195,12 @@ export function VagasHero({ area }: VagasHeroProps) {
 
     return (
         <section
-            className={styles.hero}
+            className={[
+                styles.hero, 
+                isSearchPage ? styles.searchHero : "",
+            ] 
+                .filter(Boolean) 
+                .join(" ")}
             aria-labelledby="vaga-hero-title"
         >
             <div className={styles.content}>

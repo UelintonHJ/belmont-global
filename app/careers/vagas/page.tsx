@@ -72,7 +72,8 @@ async function VagasPageContent({
     return (
         <main className={vagasStyle.page}>
             <VagasHero
-                area={selectedArea ?? "Oportunidades"}
+                area={selectedArea ?? "Buscar vagas"}
+                isSearchPage={!selectedArea}
             />
 
             <VagasContent
@@ -91,7 +92,10 @@ export default async function CareersJobsPage({
     return (
         <Suspense fallback={
             <main className={vagasStyle.page}>
-                <VagasHero area="Oportunidades" />
+                <VagasHero 
+                    area="Buscar vagas"
+                    isSearchPage 
+                />
             </main>
         }
         >
