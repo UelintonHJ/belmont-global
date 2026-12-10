@@ -1,11 +1,11 @@
 "use client";
 
-import { 
-    useEffect, 
+import {
+    useEffect,
     useMemo,
-    useRef, 
-    useState, 
-    type FormEvent, 
+    useRef,
+    useState,
+    type FormEvent,
 } from "react";
 
 import { FaGraduationCap } from "react-icons/fa6";
@@ -53,6 +53,7 @@ type JobWithLocation = Job & {
 
 type VagasContentProps = {
     initialArea: string | null;
+    initialQuery: string;
 };
 
 type CollapsibleFilterKey =
@@ -267,8 +268,46 @@ function FacetGroup({
     );
 }
 
+function normalizeText(value: string): string {
+    return value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("pt-BR")
+        .trim();
+}
+
+function matchesJobTitle(
+    title: string,
+    query: string
+): boolean {
+    const titleWords = normalizeText(title)
+        .match(/[\p{L}\p{N}]+/gu) ?? [];
+
+    const queryWords = normalizeText(query)
+        .match(/[\p{L}\p{N}]+/gu) ?? [];
+
+    if (queryWords.length === 0) {
+        return false;
+    }
+
+    let queryIndex = 0;
+
+    for (const word of titleWords) {
+        if (word.startsWith(queryWords[queryIndex])) {
+            queryIndex++;
+        }
+
+        if (queryIndex === queryWords.length) {
+            return true;
+        }
+    }
+
+    return false
+}
+
 export function VagasContent({
     initialArea,
+    initialQuery,
 }: VagasContentProps) {
     const [filters, setFilters] = useState<Filters>(() => ({
         ...INITIAL_FILTERS,
@@ -305,18 +344,81 @@ export function VagasContent({
         []
     );
 
-    const filteredJobs = useMemo(
-        () =>
-            preparedJobs.filter((job) =>
-                matchesFilters(job, filters)
-            ),
-        [preparedJobs, filters]
+    const matchingJobs = useMemo(
+        () => {
+            const query = initialQuery.trim();
+
+            if (!query) {
+                return [];
+            }
+
+            return preparedJobs.filter((job) =>
+                matchesJobTitle(job.title, query)
+            );
+        },
+        [preparedJobs, initialQuery]
     );
+
+    const relevantJobs = useMemo(() => {
+        const query = initialQuery.trim();
+
+        if (!query) {
+            return preparedJobs;
+        }
+
+        if (matchingJobs.length === 0) {
+            return [];
+        }
+
+        const relatedAreas = new Set(
+            matchingJobs.map((job) => job.area)
+        );
+
+        return preparedJobs.filter((job) =>
+            relatedAreas.has(job.area)
+        );
+    }, [
+        preparedJobs,
+        initialQuery,
+        matchingJobs,
+    ]);
+
+    const filteredJobs = useMemo(() => {
+        const query = initialQuery.trim();
+
+        const orderedJobs = query
+            ? [...relevantJobs].sort((a, b) => {
+                const aMatches = matchesJobTitle(
+                    a.title,
+                    query
+                );
+
+                const bMatches = matchesJobTitle(
+                    b.title,
+                    query
+                );
+
+                if (aMatches === bMatches) {
+                    return 0;
+                }
+
+                return aMatches ? -1 : 1;
+            })
+            : relevantJobs;
+
+        return orderedJobs.filter((job) =>
+            matchesFilters(job, filters)
+        );
+    }, [
+        relevantJobs,
+        filters,
+        initialQuery,
+    ]);
 
     const resultsPanelRef = useRef<HTMLElement | null>(null);
     const previousPageRef = useRef(currentPage);
 
-    useEffect (() => {
+    useEffect(() => {
         if (previousPageRef.current === currentPage) {
             return;
         }
@@ -348,7 +450,7 @@ export function VagasContent({
         FILTER_KEYS.forEach((key) => {
             const counts = new Map<string, number>();
 
-            preparedJobs
+            relevantJobs
                 .filter((job) =>
                     matchesFilters(job, filters, key)
                 )
@@ -382,7 +484,7 @@ export function VagasContent({
         })
 
         return options;
-    }, [preparedJobs, filters]);
+    }, [relevantJobs, filters]);
 
     const totalResults = filteredJobs.length;
 
@@ -754,8 +856,13 @@ export function VagasContent({
                         <div className={styles.resultsToolbar}>
                             <p aria-live="polite">
                                 {totalResults > 0
-                                    ? `Exibindo ${startIndex} a ${endIndex} de ${totalResults} resultados`
-                                    : "Nenhum resultado encontrado"}
+                                    ? `Exibindo ${startIndex} a ${endIndex} de ${totalResults} resultados${initialQuery
+                                        ? ` para "${initialQuery}"`
+                                        : ""
+                                    }`
+                                    : initialQuery
+                                        ? `Nenhum resultado encontrado para "${initialQuery}"`
+                                        : "Nenhum resultado encontrado"}
                             </p>
 
                             <select

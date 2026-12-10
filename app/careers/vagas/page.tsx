@@ -11,6 +11,7 @@ import { CareersPortalLinks } from "../section/CareersPortalLinks";
 
 type CareersJobsSearchParams = {
     area?: string | string[];
+    q?: string | string[];
 };
 
 type CareersJobsPageProps = {
@@ -35,11 +36,32 @@ function getSelectedArea(
     return areaExists ? requestedArea : null;
 }
 
+function getSearchQuery(
+    searchParams: CareersJobsSearchParams
+): string {
+    const requestedQuery = Array.isArray(searchParams.q)
+        ? searchParams.q[0]
+        : searchParams.q;
+
+    return requestedQuery?.trim() ?? "";
+}
+
 export async function generateMetadata({
     searchParams,
 }: CareersJobsPageProps): Promise<Metadata> {
     const params = await searchParams;
+
     const selectedArea = getSelectedArea(params);
+    const query = getSearchQuery(params);
+
+    if (query) {
+        return {
+            title: "Buscar vagas | Belmont Global",
+            description: 
+                `Confira oportunidades relacionadas à pesquisa por "${query}" ` +
+                `na Belmont Global.`,
+        };
+    }
 
     if (!selectedArea) {
         return {
@@ -67,18 +89,22 @@ async function VagasPageContent({
     searchParams,
 }: CareersJobsPageProps) {
     const params = await searchParams;
+
     const selectedArea = getSelectedArea(params);
+    const query = getSearchQuery(params);
 
     return (
         <main className={vagasStyle.page}>
             <VagasHero
                 area={selectedArea ?? "Buscar vagas"}
                 isSearchPage={!selectedArea}
+                initialQuery={query}
             />
 
             <VagasContent
-                key={selectedArea ?? "all"}
+                key={`${selectedArea ?? "all"}-${query}`}
                 initialArea={selectedArea}
+                initialQuery={query}
             />
 
             <CareersPortalLinks />
@@ -95,6 +121,7 @@ export default async function CareersJobsPage({
                 <VagasHero 
                     area="Buscar vagas"
                     isSearchPage 
+                    initialQuery=""
                 />
             </main>
         }

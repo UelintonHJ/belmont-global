@@ -267,7 +267,17 @@ export function CareersHero() {
                     role="search"
                     onSubmit={(event) => {
                         event.preventDefault();
-                        router.push("/careers/vagas");
+
+                        const query = jobTitle.trim();
+
+                        if (!query) {
+                            router.push("/careers/vagas");
+                            return;
+                        }
+
+                        router.push(
+                            `/careers/vagas?q=${encodeURIComponent(query)}`
+                        );
                     }}
                 >
                     <ScrollReveal

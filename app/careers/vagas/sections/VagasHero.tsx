@@ -23,6 +23,7 @@ type JobOption = {
 type VagasHeroProps = {
     area: string;
     isSearchPage: boolean;
+    initialQuery: string;
 };
 
 function getAreaOptions(): JobOption[] {
@@ -110,16 +111,18 @@ function getLocationOptions(): JobOption[] {
         });
 }
 
-export function VagasHero({ 
-    area, 
-    isSearchPage 
+export function VagasHero({
+    area,
+    isSearchPage,
+    initialQuery,
 }: VagasHeroProps) {
     const router = useRouter();
 
     const areaDropdowRef = useRef<HTMLDivElement>(null);
     const locationDropdownRef = useRef<HTMLDivElement>(null);
 
-    const [jobTitle, setJobTitle] = useState("");
+    const [jobTitle, setJobTitle] = useState(initialQuery);
+    const [previousQuery, setPreviousQuery] = useState(initialQuery);
     const [location, setLocation] = useState("");
 
     const [isAreaListOpen, setIsAreaListOpen] = useState(false);
@@ -155,6 +158,11 @@ export function VagasHero({
         router.push(
             `/careers/vagas/?area=${encodeURIComponent(selectedArea)}`
         );
+    }
+
+    if (initialQuery !== previousQuery) {
+        setPreviousQuery(initialQuery);
+        setJobTitle(initialQuery);
     }
 
     useEffect(() => {
@@ -196,10 +204,10 @@ export function VagasHero({
     return (
         <section
             className={[
-                styles.hero, 
+                styles.hero,
                 isSearchPage ? styles.searchHero : "",
-            ] 
-                .filter(Boolean) 
+            ]
+                .filter(Boolean)
                 .join(" ")}
             aria-labelledby="vaga-hero-title"
         >
@@ -214,7 +222,20 @@ export function VagasHero({
                 <form
                     className={searchStyles.searchForm}
                     role="search"
-                    onSubmit={(event) => event.preventDefault()}
+                    onSubmit={(event) => {
+                        event.preventDefault();
+
+                        const query = jobTitle.trim();
+
+                        if (!query) {
+                            router.push("/careers/vagas");
+                            return;
+                        }
+
+                        router.push(
+                            `/careers/vagas?q=${encodeURIComponent(query)}`
+                        );
+                    }}
                 >
                     <div
                         className={[
@@ -385,7 +406,7 @@ export function VagasHero({
                                                             handleAreaSelection(option.label)
                                                         }
                                                     >
-                                                        <FiBriefcase 
+                                                        <FiBriefcase
                                                             className={searchStyles.briefcaseIcon}
                                                             aria-hidden="true"
                                                         />
@@ -401,7 +422,7 @@ export function VagasHero({
                                                 </li>
                                             ))}
                                         </ul>
-                                        )}
+                                    )}
                                 </div>
                             )}
                         </div>
@@ -419,13 +440,13 @@ export function VagasHero({
                     >
                         <div ref={locationDropdownRef}>
                             <div className={searchStyles.searchField}>
-                                <FiMapPin 
+                                <FiMapPin
                                     className={searchStyles.fieldIcon}
                                     aria-hidden="true"
                                 />
 
-                                <input 
-                                    type="text" 
+                                <input
+                                    type="text"
                                     name="location"
                                     role="combobox"
                                     aria-autocomplete="list"
@@ -436,10 +457,10 @@ export function VagasHero({
                                     onChange={(event) =>
                                         setLocation(event.target.value)
                                     }
-                                    onFocus={() => 
+                                    onFocus={() =>
                                         setIsLocationListOpen(true)
                                     }
-                                    onClick={() => 
+                                    onClick={() =>
                                         setIsLocationListOpen(true)
                                     }
                                     onKeyDown={(event) => {
@@ -506,38 +527,38 @@ export function VagasHero({
                                                     </li>
                                                 ))}
                                             </ul>
+                                        ) : (
+                                            <p className={searchStyles.emptyMessage}>
+                                                Nenhuma localização encontrada
+                                            </p>
+                                        )
                                     ) : (
-                                        <p className={searchStyles.emptyMessage}>
-                                            Nenhuma localização encontrada
-                                        </p>
-                                    )
-                                ) : (
-                                    <ul className={searchStyles.locationList}>
-                                        {locationOptions.map((option) => (
-                                            <li
-                                                key={option.label}
-                                                className={searchStyles.locationItem}
-                                            >
-                                                <button
-                                                    type="button"
-                                                    className={searchStyles.locationOption}
-                                                    onClick={() => {
-                                                        setLocation(option.label);
-                                                        setIsLocationListOpen(false);
-                                                    }}
+                                        <ul className={searchStyles.locationList}>
+                                            {locationOptions.map((option) => (
+                                                <li
+                                                    key={option.label}
+                                                    className={searchStyles.locationItem}
                                                 >
-                                                    <span className={searchStyles.optionLabel}>
-                                                        {option.label}
-                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        className={searchStyles.locationOption}
+                                                        onClick={() => {
+                                                            setLocation(option.label);
+                                                            setIsLocationListOpen(false);
+                                                        }}
+                                                    >
+                                                        <span className={searchStyles.optionLabel}>
+                                                            {option.label}
+                                                        </span>
 
-                                                    <span className={searchStyles.optionCount}>
-                                                        {option.count}
-                                                    </span>
-                                                </button>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
+                                                        <span className={searchStyles.optionCount}>
+                                                            {option.count}
+                                                        </span>
+                                                    </button>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
                                 </div>
                             )}
                         </div>
