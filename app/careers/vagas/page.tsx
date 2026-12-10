@@ -12,6 +12,7 @@ import { CareersPortalLinks } from "../section/CareersPortalLinks";
 type CareersJobsSearchParams = {
     area?: string | string[];
     q?: string | string[];
+    location?: string | string[];
 };
 
 type CareersJobsPageProps = {
@@ -46,6 +47,18 @@ function getSearchQuery(
     return requestedQuery?.trim() ?? "";
 }
 
+function getSearchLocation(
+    searchParams: CareersJobsSearchParams
+): string {
+    const requestedLocation = Array.isArray(
+        searchParams.location
+    )
+        ? searchParams.location[0]
+        : searchParams.location;
+
+    return requestedLocation?.trim() ?? "";
+}
+
 export async function generateMetadata({
     searchParams,
 }: CareersJobsPageProps): Promise<Metadata> {
@@ -53,13 +66,24 @@ export async function generateMetadata({
 
     const selectedArea = getSelectedArea(params);
     const query = getSearchQuery(params);
+    const location = getSearchLocation(params);
 
     if (query) {
         return {
             title: "Buscar vagas | Belmont Global",
             description: 
                 `Confira oportunidades relacionadas à pesquisa por "${query}" ` +
-                `na Belmont Global.`,
+                (location ? ` em ${location}` : "") +
+                " na Belmont Global.",
+        };
+    }
+
+    if (location) {
+        return {
+            title: `Vagas em ${location} | Belmont Global`,
+            description:
+                `Confira oportunidades disponíveis em ${location} ` +
+                "na Belmont Global.",
         };
     }
 
@@ -92,19 +116,23 @@ async function VagasPageContent({
 
     const selectedArea = getSelectedArea(params);
     const query = getSearchQuery(params);
+    const location = getSearchLocation(params);
 
     return (
         <main className={vagasStyle.page}>
             <VagasHero
+                key={`hero-${selectedArea ?? "all"}-${query}-${location}`}
                 area={selectedArea ?? "Buscar vagas"}
                 isSearchPage={!selectedArea}
                 initialQuery={query}
+                initialLocation={location}
             />
 
             <VagasContent
-                key={`${selectedArea ?? "all"}-${query}`}
+                key={`content-${selectedArea ?? "all"}-${query}-${location}`}
                 initialArea={selectedArea}
                 initialQuery={query}
+                initialLocation={location}
             />
 
             <CareersPortalLinks />
@@ -122,6 +150,7 @@ export default async function CareersJobsPage({
                     area="Buscar vagas"
                     isSearchPage 
                     initialQuery=""
+                    initialLocation=""
                 />
             </main>
         }

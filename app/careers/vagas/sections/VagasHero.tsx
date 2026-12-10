@@ -24,6 +24,7 @@ type VagasHeroProps = {
     area: string;
     isSearchPage: boolean;
     initialQuery: string;
+    initialLocation: string;
 };
 
 function getAreaOptions(): JobOption[] {
@@ -115,15 +116,15 @@ export function VagasHero({
     area,
     isSearchPage,
     initialQuery,
+    initialLocation,
 }: VagasHeroProps) {
     const router = useRouter();
 
-    const areaDropdowRef = useRef<HTMLDivElement>(null);
+    const areaDropdownRef = useRef<HTMLDivElement>(null);
     const locationDropdownRef = useRef<HTMLDivElement>(null);
 
     const [jobTitle, setJobTitle] = useState(initialQuery);
-    const [previousQuery, setPreviousQuery] = useState(initialQuery);
-    const [location, setLocation] = useState("");
+    const [location, setLocation] = useState(initialLocation);
 
     const [isAreaListOpen, setIsAreaListOpen] = useState(false);
     const [isLocationListOpen, setIsLocationListOpen] =
@@ -155,14 +156,17 @@ export function VagasHero({
     function handleAreaSelection(selectedArea: string) {
         setIsAreaListOpen(false);
 
-        router.push(
-            `/careers/vagas/?area=${encodeURIComponent(selectedArea)}`
-        );
-    }
+        const searchParams = new URLSearchParams({
+            area: selectedArea,
+        });
 
-    if (initialQuery !== previousQuery) {
-        setPreviousQuery(initialQuery);
-        setJobTitle(initialQuery);
+        const selectedLocation = location.trim();
+
+        if (selectedLocation) {
+            searchParams.set("location", selectedLocation);
+        }
+
+        router.push(`/careers/vagas?${searchParams.toString()}`);
     }
 
     useEffect(() => {
@@ -174,8 +178,8 @@ export function VagasHero({
             }
 
             if (
-                areaDropdowRef.current &&
-                !areaDropdowRef.current.contains(target)
+                areaDropdownRef.current &&
+                !areaDropdownRef.current.contains(target)
             ) {
                 setIsAreaListOpen(false)
             }
@@ -226,14 +230,24 @@ export function VagasHero({
                         event.preventDefault();
 
                         const query = jobTitle.trim();
+                        const selectedLocation = location.trim();
 
-                        if (!query) {
-                            router.push("/careers/vagas");
-                            return;
+                        const searchParams = new URLSearchParams();
+
+                        if (query) {
+                            searchParams.set("q", query);
                         }
 
+                        if (selectedLocation) {
+                            searchParams.set("location", selectedLocation);
+                        }
+
+                        const searchQuery = searchParams.toString();
+
                         router.push(
-                            `/careers/vagas?q=${encodeURIComponent(query)}`
+                            searchQuery
+                                ? `/careers/vagas?${searchQuery}`
+                                : "/careers/vagas"
                         );
                     }}
                 >
@@ -247,7 +261,7 @@ export function VagasHero({
                             .filter(Boolean)
                             .join(" ")}
                     >
-                        <div ref={areaDropdowRef}>
+                        <div ref={areaDropdownRef}>
                             <div className={searchStyles.searchField}>
                                 <FiSearch
                                     className={searchStyles.fieldIcon}
@@ -489,6 +503,7 @@ export function VagasHero({
                                     id="vagas-location-list"
                                     className={searchStyles.dropdown}
                                     aria-labelledby="vagas-location-heading"
+                                    role="listbox"
                                 >
                                     <p
                                         id="vagas-location-heading"

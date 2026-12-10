@@ -54,6 +54,7 @@ type JobWithLocation = Job & {
 type VagasContentProps = {
     initialArea: string | null;
     initialQuery: string;
+    initialLocation: string;
 };
 
 type CollapsibleFilterKey =
@@ -308,6 +309,7 @@ function matchesJobTitle(
 export function VagasContent({
     initialArea,
     initialQuery,
+    initialLocation,
 }: VagasContentProps) {
     const [filters, setFilters] = useState<Filters>(() => ({
         ...INITIAL_FILTERS,
@@ -344,6 +346,18 @@ export function VagasContent({
         []
     );
 
+    const locationFilteredJobs = useMemo(() => {
+        const location = normalizeText(initialLocation);
+
+        if (!location) {
+            return preparedJobs;
+        }
+
+        return preparedJobs.filter((job) =>
+            normalizeText(job.location).includes(location)
+        );
+    }, [preparedJobs, initialLocation]);
+
     const matchingJobs = useMemo(
         () => {
             const query = initialQuery.trim();
@@ -352,18 +366,18 @@ export function VagasContent({
                 return [];
             }
 
-            return preparedJobs.filter((job) =>
+            return locationFilteredJobs.filter((job) =>
                 matchesJobTitle(job.title, query)
             );
         },
-        [preparedJobs, initialQuery]
+        [locationFilteredJobs, initialQuery]
     );
 
     const relevantJobs = useMemo(() => {
         const query = initialQuery.trim();
 
         if (!query) {
-            return preparedJobs;
+            return locationFilteredJobs;
         }
 
         if (matchingJobs.length === 0) {
@@ -374,11 +388,11 @@ export function VagasContent({
             matchingJobs.map((job) => job.area)
         );
 
-        return preparedJobs.filter((job) =>
+        return locationFilteredJobs.filter((job) =>
             relatedAreas.has(job.area)
         );
     }, [
-        preparedJobs,
+        locationFilteredJobs,
         initialQuery,
         matchingJobs,
     ]);

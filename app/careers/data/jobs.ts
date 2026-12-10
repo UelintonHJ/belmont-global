@@ -101,7 +101,7 @@ export const jobs: Job[] = [
     {
         id: "JR101683",
         title: "Detecção de Ameaças Internas",
-        location: "São Paulo, Brasil",
+        location: "São Paulo, São Paulo, Brasil",
         area: "Tecnologia",
         jobId: "JR101683",
         employmentType: "Efetivo",

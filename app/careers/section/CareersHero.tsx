@@ -156,9 +156,17 @@ export function CareersHero() {
     function handleAreaSelection(area: string) {
         setIsAreaListOpen(false);
 
-        router.push(
-            `/careers/vagas/?area=${encodeURIComponent(area)}`
-        );
+        const searchParams = new URLSearchParams({
+            area,
+        });
+
+        const selectedLocation = location.trim();
+
+        if (selectedLocation) {
+            searchParams.set("location", selectedLocation);
+        }
+
+        router.push(`/careers/vagas?${searchParams.toString()}`);
     }
 
     async function toogleVideoPlayback() {
@@ -269,14 +277,24 @@ export function CareersHero() {
                         event.preventDefault();
 
                         const query = jobTitle.trim();
+                        const selectedLocation = location.trim();
 
-                        if (!query) {
-                            router.push("/careers/vagas");
-                            return;
+                        const searchParams = new URLSearchParams();
+
+                        if (query) {
+                            searchParams.set("q", query);
                         }
 
+                        if (selectedLocation) {
+                            searchParams.set("location", selectedLocation);
+                        }
+
+                        const searchQuery = searchParams.toString();
+
                         router.push(
-                            `/careers/vagas?q=${encodeURIComponent(query)}`
+                            searchQuery
+                                ? `/careers/vagas?${searchQuery}`
+                                : "/careers/vagas"
                         );
                     }}
                 >
