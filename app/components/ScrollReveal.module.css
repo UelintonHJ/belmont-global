@@ -25,14 +25,14 @@
 
 .wipe,
 .wipeReverse {
+    --scroll-reveal-wipe-duration: 2.6s;
+
     position: relative;
     isolation: isolate;
     overflow: hidden;
 
-    background-color: var( 
-        --scroll-reveal-wipe-background,
-        #f6f5f2
-    );
+    background-color: var(--scroll-reveal-wipe-background,
+            #f6f5f2);
 
     opacity: 1;
 }
@@ -60,10 +60,8 @@
     bottom: 0;
     width: 100%;
 
-    background-color: var(
-        --scroll-reveal-wipe-overlay, 
-        #ece9e5
-    );
+    background-color: var(--scroll-reveal-wipe-overlay,
+            #ece9e5);
 
     content: "";
     pointer-events: none;
@@ -113,22 +111,20 @@
 }
 
 .isVisible.wipe::after {
-    animation: revealWipe 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: revealWipe var(--scroll-reveal-wipe-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .isVisible.wipe img {
-    animation: revealWipeImage 2.43s 
-        cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: revealWipeImage 2.43s cubic-bezier(0.22, 1, 0.36, 1) both;
     transform-origin: right center;
 }
 
 .isVisible.wipeReverse::after {
-    animation: revealWipeReverse 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: revealWipeReverse var(--scroll-reveal-wipe-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .isVisible.wipeReverse img {
-    animation: revealWipeImageReverse 2.43s 
-        cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: revealWipeImageReverse 2.43s cubic-bezier(0.22, 1, 0.36, 1) both;
     transform-origin: left center;
 }
 

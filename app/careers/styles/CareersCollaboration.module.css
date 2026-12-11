@@ -5,8 +5,7 @@
     box-sizing: border-box;
     width: 100%;
     overflow: hidden;
-    padding: clamp(7rem, 8vw, 9rem)
-        clamp(1.25rem, 4vw, 3rem);
+    padding: clamp(7rem, 8vw, 9rem) clamp(1.25rem, 4vw, 3rem);
     background-color: var(--color-white);
     color: var(--color-navy-alt);
 }
@@ -78,10 +77,6 @@
     object-position: center;
 }
 
-.linkDelayReveal {
-    --reveal-delay: 180ms;
-}
-
 .link {
     position: absolute;
     z-index: 1;
@@ -130,6 +125,27 @@
 .link:focus-visible {
     outline: 2px solid var(--color-porcelain);
     outline-offset: 5px;
+}
+
+.imageReveal .link {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.imageReveal[data-visible="true"] .link {
+    animation: revealCollaborationLink 300ms ease var(--scroll-reveal-wipe-duration, 2.6s) both;
+}
+
+@keyframes revealCollaborationLink {
+    from {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    to {
+        opacity: 1;
+        visibility: visible;
+    }
 }
 
 @media (max-width: 1230px) {
@@ -215,5 +231,11 @@
     .link,
     .arrow {
         transition: none;
+    }
+
+    .imageReveal .link {
+        opacity: 1;
+        visibility: visible;
+        animation: none;
     }
 }

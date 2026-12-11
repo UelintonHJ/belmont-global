@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { ScrollReveal } from "@/app/components/ScrollReveal";
 
@@ -34,9 +35,12 @@ export function CareersCollaboration() {
                         ))}
                     </div>
                 </ScrollReveal>
-                <ScrollReveal as="div" variant="wipeReverse">
+                <ScrollReveal
+                    as="div"
+                    variant="wipeReverse"
+                    className={styles.imageReveal}
+                >
                     <div className={styles.imageFrame}>
-
                         <Image
                             className={styles.image}
                             src="/images/collaboration-img.webp"
@@ -46,31 +50,29 @@ export function CareersCollaboration() {
                             unoptimized
                             sizes="(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1230px) 50vw, 716px"
                         />
-                        <ScrollReveal as="div" variant="center" className={styles.linkDelayReveal}>
-                            <a
-                                className={styles.link}
-                                href="#careers"
-                            >
-                                <span>Faça parte da equipe</span>
+                        <Link
+                            className={styles.link}
+                            href="/careers/vagas"
+                        >
+                            <span>Faça parte da equipe</span>
 
-                                <svg
-                                    className={styles.arrow}
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="20"
-                                    height="20"
-                                    viewBox="0 0 20 22"
-                                    fill="none"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <path
-                                        d="M3.5 10h13M11 4.5 16.5 10 11 15.5"
-                                        stroke="currentColor"
-                                        strokeWidth="1.25"
-                                    />
-                                </svg>
-                            </a>
-                        </ScrollReveal>
+                            <svg
+                                className={styles.arrow}
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 20 22"
+                                fill="none"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <path
+                                    d="M3.5 10h13M11 4.5 16.5 10 11 15.5"
+                                    stroke="currentColor"
+                                    strokeWidth="1.25"
+                                />
+                            </svg>
+                        </Link>
                     </div>
                 </ScrollReveal>
             </div>
