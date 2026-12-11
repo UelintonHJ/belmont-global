@@ -1,0 +1,164 @@
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: clamp(18.75rem, 31.765vw, 31.25rem);
+    box-sizing: border-box;
+    
+    margin-top: 136px;
+
+    background-color: var(--color-night-alt);
+    background-image: 
+        linear-gradient(
+            rgb(20 28 37 / 35%),
+            rgb(20 28 37 /35%)
+        ),
+        url("/images/early-careers-page-hero.jpeg");
+
+    background-repeat: no-repeat;
+    background-position: center 20%;
+    background-size: cover;
+
+    color: var(--color-white);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    inset-inline: 0;
+    top: -136px;
+    height: 136px;
+
+    background-color: var(--color-night-alt);
+}
+
+.content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+
+    gap: clamp(2rem, 6vw, 6rem);
+
+    width: 100%;
+    max-width: 1280px;
+    box-sizing: border-box;
+
+    margin-inline: auto;
+    padding: clamp(3rem, 5vw, 5rem)
+        clamp(1.5rem, 4vw, 3rem);
+
+    position: relative;
+    z-index: 1;
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    margin-top: clamp(11rem, 14vw, 8rem);
+
+    transform: translateX(clamp(-20rem, calc(30rem - 40vw), 0.5rem));
+
+    color: var(--color-white);
+    font-family: var(--font-wulkan-display), serif;
+    font-size: clamp(3.5rem, 6.1vw, 6rem);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.title span:last-child {
+    color: var(--color-sand);
+}
+
+.description {
+    width: 100%;
+    max-width: 860px;
+
+    margin: 0;
+    margin-top: clamp(10rem, 12vw, 12rem);
+    margin-left: clamp(1rem, 3vw, 3rem);
+
+    color: var(--color-porcelain);
+
+    font-family: var(--font-rt-rondelle), sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+    .content {
+        gap: 2rem;
+        padding-inline: 2rem;
+    }
+
+    .title {
+        font-size: clamp(3.5rem, 6vw, 5rem);
+        transform: translateX(0.5rem);
+    }
+
+    .description {
+        max-width: 600px;
+        margin-left: 0;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: auto;
+        align-items: center;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+
+        padding: 4rem 2rem;
+    }
+
+    .title {
+        margin-top: 0;
+        font-size: clamp(3.5rem, 9vw, 5rem);
+        transform: none;
+    }
+
+    .description {
+        max-width: 600px;
+        margin: 0;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        margin-top: 100px;
+        min-height: auto;
+
+        background-position: center 20%;
+    }
+
+    .hero::before {
+        top: -100px;
+        height: 100px;
+    }
+
+    .content {
+        gap: 1.5rem;
+        padding: 3rem 1.5rem;
+    }
+
+    .title {
+        font-size: clamp(3rem, 12vw, 4rem);
+    }
+
+    .description {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+}

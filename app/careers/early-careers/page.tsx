@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { EarlyCareersHero } from "./section/EarlyCareersHero";
+
 export const metadata: Metadata = {
     title: "Early Careers | Belmont Global",
     robots: {
@@ -9,5 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default function EarlyCareersPage() {
-    return null;
+    return (
+        <main>
+            <EarlyCareersHero />
+        </main>
+    );
 }
