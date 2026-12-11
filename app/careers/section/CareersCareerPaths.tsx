@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { ScrollReveal } from "@/app/components/ScrollReveal";
 
@@ -10,12 +11,14 @@ const careerPaths = [
         titleLines: ["Início de", "Carreira"],
         image: "/images/early-careers-img.webp",
         alt: "Profissional em início de carreira",
+        href: "/careers/early-careers",
     },
     {
         title: "Profissionais Experientes",
         titleLines: ["Profissionais Experientes"],
         image: "/images/experienced-professionals-img.webp",
         alt: "Reunião de profissionais experientes",
+        href: "#",
     },
 ];
 
@@ -36,7 +39,11 @@ export function CareersCareerPaths() {
                         className={styles.card}
                         key={careerPath.title}
                     >
-                        <ScrollReveal as="div" variant="wipe" className={styles.imageFrame}>
+                        <ScrollReveal
+                            as="div"
+                            variant="wipe"
+                            className={styles.imageFrame}
+                        >
                             <Image
                                 className={styles.image}
                                 src={careerPath.image}
@@ -56,10 +63,14 @@ export function CareersCareerPaths() {
                                 </h2>
                             </ScrollReveal>
 
-                            <ScrollReveal as="div" variant="center">
-                                <a
+                            <ScrollReveal
+                                as="div"
+                                variant="center"
+                            >
+                                <Link
                                     className={styles.linkVisual}
-                                    href="#"
+                                    href={careerPath.href}
+                                    aria-label={`Saiba mais sobre ${careerPath.title}`}
                                 >
                                     <span>Saiba mais</span>
 
@@ -79,7 +90,7 @@ export function CareersCareerPaths() {
                                             strokeWidth="1.25"
                                         />
                                     </svg>
-                                </a>
+                                </Link>
                             </ScrollReveal>
                         </div>
                     </article>
