@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { EarlyCareersHero } from "./section/EarlyCareersHero";
 import { EarlyCareersIntroduction } from "./section/EarlyCareersIntroduction";
+import { EarlyCareersSelection } from "./section/EarlyCareersSelection";
 
 export const metadata: Metadata = {
     title: "Early Careers | Belmont Global",
@@ -16,6 +17,7 @@ export default function EarlyCareersPage() {
         <main>
             <EarlyCareersHero />
             <EarlyCareersIntroduction />
+            <EarlyCareersSelection />
         </main>
     );
 }
