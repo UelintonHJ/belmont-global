@@ -5,6 +5,8 @@
     padding: clamp(4rem, 7vw, 6rem)
         clamp(1.25rem, 4vw, 3rem);
 
+    padding-bottom: calc(clamp(4rem, 7vw, 6rem) + 128px);
+
     background-color: var(--color-navy-def);
     color: var(--color-white);
 }
@@ -155,7 +157,18 @@
     outline-offset: 4px;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1400px) and (min-width: 1301px) {
+    .content {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 55%);
+        gap: 2rem;
+    }
+
+    .image {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 1300px) {
     .content {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
         gap: 2rem;
