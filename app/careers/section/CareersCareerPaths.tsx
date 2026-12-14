@@ -18,7 +18,7 @@ const careerPaths = [
         titleLines: ["Profissionais Experientes"],
         image: "/images/experienced-professionals-img.webp",
         alt: "Reunião de profissionais experientes",
-        href: "#",
+        href: "/careers/experienced-professionals",
     },
 ];
 
