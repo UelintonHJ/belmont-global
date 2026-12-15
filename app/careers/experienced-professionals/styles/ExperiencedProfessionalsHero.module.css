@@ -1,0 +1,106 @@
+.hero {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: clamp(20rem, 32vw, 28rem);
+    box-sizing: border-box;
+
+    margin-top: 136px;
+    padding: clamp(3rem, 5vw, 5rem)
+        clamp(1.5rem, 6vw, 5rem);
+
+    background-color: var(--color-night-alt);
+    background-image: 
+        linear-gradient(
+            rgb(20 28 37 / 38%),
+            rgb(20 28 37 / 38%)
+        ),
+        url("/images/20260715_BG_OFFICE_0303-1786188083851.webp");
+
+    background-repeat: no-repeat;
+    background-position: center 12%;
+    background-size: cover;
+
+    color: var(--color-white);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    inset-inline: 0;
+    top: -136px;
+    height: 136px;
+
+    background-color: var(--color-night-alt);
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 1280px;
+
+    margin-inline: auto;
+}
+
+.title {
+    margin: 0;
+    
+    color: var(--color-white);
+    font-family: var(--font-wulkan-display), serif;
+    font-size: clamp(3rem, 6.25vw, 6rem);
+    font-weight: 500;
+    line-height: 1.08;
+    
+    text-align: center;
+    
+    transform: translateY(140px);
+
+    text-wrap: balance;
+}
+
+@media (max-width: 1200px) {
+    .title {
+        transform: translateY(100px);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 20rem;
+        padding-inline: 2rem;
+    }
+
+    .title {
+        font-size: clamp(3rem, 8vw, 4.5rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 18rem;
+        margin-top: 100px;
+
+        padding: 3rem 1.5rem;
+
+        background-position: center 40%;
+    }
+
+    .hero::before {
+        top: -100px;
+        height: 100px;
+    }
+
+    .title {
+        font-size: clamp(2.5rem, 10vw, 3.5rem);
+        line-height: 1.1;
+        transform: translateY(80px);
+    }
+}
