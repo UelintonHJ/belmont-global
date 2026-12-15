@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ExperiencedProfessionalsHero } from "./section/ExperiencedProfessionalsHero";
 import { ExperiencedProfessionalsIntroduction } from "./section/ExperiencedProfessionalsIntroduction";
 import { ExperiencedProfessionalsOpenPositions } from "./section/ExperiencedProfessionalsOpenPositions";
+import { CareersPortalLinks } from "../section/CareersPortalLinks";
 
 export const metadata: Metadata = {
     title: "Experienced Professionals | Belmont Global",
@@ -18,6 +19,7 @@ export default function ExperiencedProfessionalsPage() {
             <ExperiencedProfessionalsHero />
             <ExperiencedProfessionalsIntroduction />
             <ExperiencedProfessionalsOpenPositions />
+            <CareersPortalLinks />
         </main>
     );
 }
