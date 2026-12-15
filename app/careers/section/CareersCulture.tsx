@@ -29,7 +29,7 @@ export function CareersCulture() {
                     <ScrollReveal as="div" variant="center">
                         <a
                             className={styles.link}
-                            href="#"
+                            href="/careers/working-at-bg"
                         >
                             <span>Saiba mais</span>
 
