@@ -1,0 +1,131 @@
+.section {
+    box-sizing: border-box;
+    width: 100%;
+
+    padding: clamp(4rem, 8vw, 7rem)
+        clamp(1.25rem, 6vw, 5rem);
+
+    background-color: #f6f4f1;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+
+    gap: clamp(2rem, 5vw, 5rem);
+
+    width: 100%;
+    max-width: var(--container-7xl);
+    margin-inline: auto;
+}
+
+.information,
+.description {
+    min-width: 0;
+}
+
+.primaryParagraph,
+.secondaryParagraph {
+    margin: 0;
+
+    font-family: var(--font-rt-rondelle), sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    text-wrap: pretty;
+}
+
+.primaryParagraph {
+    color: #393939;
+}
+
+.secondaryParagraph {
+    color: #887c63;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    min-height: 44px;
+    box-sizing: border-box;
+    margin-top: 1.5rem;
+    padding-block: 0.5rem;
+
+    color: #141c25;
+
+    font-family: var(--font-rt-rondelle), sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 1px;
+    text-decoration-skip-ink: auto;
+
+    transition: text-decoration-color 180ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+.arrow {
+    display: block;
+    flex: 0 0 20px;
+
+    width: 20px;
+    height: 22px;
+
+    transition: transform 180ms ease;
+}
+
+.link:hover .arrow,
+.link:focus-visible .arrow {
+    transform: translateX(3px);
+}
+
+.link:focus-visible {
+    outline: 2px solid #141c25;
+    outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+    .section {
+        padding: 4rem 1.25rem;
+    }
+
+    .content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    .primaryParagraph,
+    .secondaryParagraph {
+        font-size: 20px;
+    }
+
+    .link {
+        margin-top: 1.25rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .primaryParagraph,
+    .secondaryParagraph {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .link,
+    .arrow {
+        transition: none;
+    }
+}
