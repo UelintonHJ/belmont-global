@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { WorkingAtBGHero } from "./section/WorkingAtBGHero";
+
 export const metadata: Metadata = {
     title: "Carreira na BG | Belmont Global",
     robots: {
@@ -9,5 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default function WorkingAtBGPage() {
-    return null;
+    return (
+        <main>
+            <WorkingAtBGHero />
+        </main>
+    );
 }
