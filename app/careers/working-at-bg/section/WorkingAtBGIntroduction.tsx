@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import styles from "../styles/WorkingAtBGIntroduction.module.css";
@@ -33,6 +34,17 @@ export function WorkingAtBGIntroduction() {
                         longo prazo, alicerçadas na confiança e na
                         transparência.
                     </p>
+
+                    <div className={styles.imageFrame}>
+                        <Image 
+                            className={styles.image}
+                            src="/images/20260715_BG_OFFICE_0010-1786188165793.webp"
+                            alt="Acesso ao escritório da Belmont Global"
+                            width={1164}
+                            height={864}
+                            sizes="(max-width: 760px) 100vw, (min-width: 1400px) 550px, 42vw" 
+                        />
+                    </div>
 
                     <Link
                         className={styles.link}
