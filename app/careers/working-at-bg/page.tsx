@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { WorkingAtBGHero } from "./section/WorkingAtBGHero";
 import { WorkingAtBGIntroduction } from "./section/WorkingAtBGIntroduction";
+import { WorkingAtBGGlobalPresence } from "./section/WorkingAtBGGlobalPresence";
 
 export const metadata: Metadata = {
     title: "Carreira na BG | Belmont Global",
@@ -16,6 +17,7 @@ export default function WorkingAtBGPage() {
         <main>
             <WorkingAtBGHero />
             <WorkingAtBGIntroduction />
+            <WorkingAtBGGlobalPresence />
         </main>
     );
 }
