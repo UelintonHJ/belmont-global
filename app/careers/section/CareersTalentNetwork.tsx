@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { ScrollReveal } from "@/app/components/ScrollReveal";
 
 import styles from "../styles/CareersTalentNetwork.module.css";
@@ -12,6 +14,7 @@ export function CareersTalentNetwork() {
                 className={styles.background}
                 aria-hidden="true"
             />
+
             <div className={styles.content}>
                 <ScrollReveal as="div" variant="up">
                     <h2
@@ -22,16 +25,24 @@ export function CareersTalentNetwork() {
                     </h2>
                 </ScrollReveal>
 
-                <ScrollReveal as="p" variant="up" className={styles.description}>
+                <ScrollReveal 
+                    as="p" 
+                    variant="up" 
+                    className={styles.description}
+                >
                     Notificaremos você sobre posições alinhadas ao seu
                     perfil e manteremos seus dados em nosso radar sempre
                     que surgirem oportunidades relevantes.
                 </ScrollReveal>
 
-                <ScrollReveal as="div" variant="center" className={styles.linkReveal}>
-                    <a
+                <ScrollReveal 
+                    as="div" 
+                    variant="center" 
+                    className={styles.linkReveal}
+                >
+                    <Link
                         className={styles.link}
-                        href="#"
+                        href="/careers/jointalentcommunity"
                     >
                         <span>Cadastre-se agora</span>
 
@@ -53,7 +64,7 @@ export function CareersTalentNetwork() {
                                 strokeLinejoin="round"
                             />
                         </svg>
-                    </a>
+                    </Link>
                 </ScrollReveal>
             </div>
         </section>
