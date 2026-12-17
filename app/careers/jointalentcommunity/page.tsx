@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { JoinTalentCommunityHero } from "./section/JoinTalentCommunityHero";
+
 export const metadata: Metadata = {
     title: "Banco de Talentos | Belmont Global",
     robots: {
@@ -9,5 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default function JoinTalentCommunityPage() {
-    return <main />
+    return (
+        <main>
+            <JoinTalentCommunityHero />
+        </main>
+    );
 }
