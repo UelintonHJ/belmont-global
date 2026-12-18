@@ -1,0 +1,454 @@
+.section {
+    box-sizing: border-box;
+    width: 100%;
+
+    padding: 
+        clamp(5rem, 8vw, 7.5rem)
+        clamp(1.25rem, 5vw, 4.5rem);
+
+    background-color: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-7xl);
+    margin-inline: auto;
+}
+
+.sectionTitle {
+    margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+
+    color: #000;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.2;
+
+    text-align: center;
+    text-wrap: balance;
+}
+
+.card {
+    box-sizing: border-box;
+    width: 100%;
+
+    padding: 2rem 4vw 3.5rem;
+
+    border: 1px solid #e8e6e1;
+
+    background-color: #f6f5f2;
+    box-shadow: 0 12px 36px rgb(20 28 37 / 7%);
+}
+
+.cardIntroduction {
+    margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.cardLead {
+    max-width: 720px;
+    margin: 0 0 0.75rem;
+
+    color: #212529;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.cardDescription {
+    max-width: 760px;
+    margin: 0;
+
+    color: #62666b;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.uploadControl {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    margin-top: 1.5rem;
+}
+
+.fileInput {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.uploadButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 0.75rem 1.5rem;
+
+    border: 1px solid #141c25;
+    border-radius: 0;
+
+    background-color: #141c25;
+    color: #fff;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+
+    cursor: pointer;
+
+    transition: 
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+}
+
+.uploadButton:hover {
+    border-color: #21293e;
+    background-color: #21293e;
+}
+
+.fileInput:focus-visible + .uploadButton {
+    outline: 2px solid #141c25;
+    outline-offset: 4px;
+}
+
+.fileName {
+    min-width: 0;
+
+    color: #434c60;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.fileDescription {
+    margin: 0.75rem 0 0;
+
+    color: #62666b;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form {
+    width: 100%;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+    row-gap: 1.5rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    min-width: 0;
+}
+
+.field label {
+    color: #212529;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.field label span,
+.required {
+    color: #d0024b;
+}
+
+.field input,
+.field select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 0.75rem 0.875rem;
+
+    border: 1px solid #d4d5d6;
+    border-radius: 0;
+
+    background-color: #fff;
+    color: #212529;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    transition: 
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.field input::placeholder {
+    color: #777;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #62cac3;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(98 202 195 / 16%);
+}
+
+.field select {
+    cursor: pointer;
+}
+
+.field select:disabled {
+    background-color: #ecebea;
+    color: #777;
+    cursor: not-allowed;
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"] {
+    border-color: #d0021b;
+    box-shadow: 0 0 0 2px rgb(208 2 27 / 8%);
+}
+
+.fieldHint {
+    color: #62666b;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.fieldError {
+    display: block;
+
+    color: #d0021b;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.consents {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 2rem;
+
+    border-top: 1px solid #dedbd6;
+}
+
+.checkboxField {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+}
+
+.checkboxField input {
+    flex: 0 0 auto;
+
+    width: 18px;
+    height: 18px;
+    margin: 0.2rem 0 0;
+
+    accent-color: #141c25;
+    cursor: pointer;
+
+    transform: translateY(-2px);
+}
+
+.checkboxField input:focus-visible {
+    outline: 2px solid #141c25;
+    outline-offset: 3px;
+}
+
+.checkboxField input[aria-invalid="true"] {
+    outline: 1px solid #d0021b;
+    outline-offset: 2px;
+}
+
+.checkboxField label {
+    color: #212529;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    cursor: pointer;
+}
+
+.checkboxField a,
+.inlineLink {
+    color: #111010;
+
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 1px;
+}
+
+.checkboxField a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.checkboxField a:focus-visible {
+    outline: 2px solid #141c25;
+    outline-offset: 3px;
+}
+
+.submitArea {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+
+    margin-top: 2.5rem;
+}
+
+.submitButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 170px;
+    min-height: 50px;
+    padding: 0.875rem 2rem;
+
+    border: 1px solid #141c25;
+    border-radius: 0;
+
+    background-color: #141c25;
+    color: #fff;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+
+    cursor: pointer;
+
+    transition: 
+        background-color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.submitButton:hover {
+    border-color: #303b49;
+    background-color: #303b49;
+}
+
+.submitButton:active {
+    transform: translateY(1px);
+}
+
+.submitButton:focus-visible {
+    outline: 2px solid #141c25;
+    outline-offset: 4px;
+}
+
+.formMessage,
+.formError {
+    max-width: 720px;
+    margin: 0;
+
+    font-family: var(--font-roboto), Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.formMessage {
+    color: #434c60;
+}
+
+.formError {
+    color: #d0021b;
+}
+
+@media (max-width: 900px) {
+    .section {
+        padding-inline: 2rem;
+    }
+
+    .card {
+        padding: 2rem;
+    }
+
+    .formGrid {
+        column-gap: 1.5rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .section {
+        padding: 4.5rem 1.25rem;
+    }
+
+    .sectionTitle {
+        margin-bottom: 2.5rem;
+        font-size: clamp(1.875rem, 7vw, 2.5rem);
+    }
+
+    .card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .formGrid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.5rem;
+    }
+
+    .cardIntroduction {
+        margin-bottom: 2.5rem;
+    }
+
+    .uploadControl {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .submitArea {
+        align-items: stretch;
+    }
+
+    .submitButton {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uploadButton,
+    .field input,
+    .field select,
+    .submitButton {
+        transition: none;
+        transform: none;
+    }
+}
